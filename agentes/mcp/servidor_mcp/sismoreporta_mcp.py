@@ -21,7 +21,9 @@ import pathlib
 import re
 import subprocess
 import sys
-from typing import TypedDict
+from typing import Annotated, TypedDict
+
+from pydantic import Field
 
 RAIZ = pathlib.Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(RAIZ / "src"), str(RAIZ / "src" / "modulo")]
@@ -44,6 +46,11 @@ ZONAS = {  # centro aproximado de cada distrito (para crear reportes de prueba c
 }
 MAX_RESULTADOS = 20
 SOLO_LECTURA = ToolAnnotations(read_only_hint=True, open_world_hint=False)
+# Límites de longitud en el esquema (E7: el auditor marcó los textos libres sin maxLength). Así el
+# host y el SDK rechazan una entrada enorme antes de llegar a la función.
+Zona = Annotated[str, Field(max_length=20)]
+Gravedad = Annotated[str, Field(max_length=10)]
+Descripcion = Annotated[str, Field(max_length=280)]
 
 mcp = MCPServer(
     "sismoreporta",
@@ -96,7 +103,7 @@ class ReporteCreado(TypedDict):
 
 # ---------------------------------------------------------------- HERRAMIENTAS
 @mcp.tool(title="Reportes de una zona", annotations=SOLO_LECTURA)
-def reportes_por_zona(zona: str, gravedad: str = "") -> list[dict]:
+def reportes_por_zona(zona: Zona, gravedad: Gravedad = "") -> list[dict]:
     """Lista los reportes del simulacro de un distrito de Arequipa. zona: Cercado, Yanahuara, Cayma,
     Paucarpata, Mariano Melgar o Socabaya (sin distinguir mayúsculas). gravedad (opcional): leve, moderado,
     grave o colapso; vacío devuelve todas. Devuelve como máximo 20 reportes con id, gravedad, tiene_foto,
@@ -139,8 +146,8 @@ def ejecutar_pruebas() -> str:
 @mcp.tool(title="Crear reporte de prueba",
           annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=False,
                                       open_world_hint=False))
-def crear_reporte_prueba(zona: str, gravedad: str, latitud: float, longitud: float,
-                         descripcion: str) -> ReporteCreado:
+def crear_reporte_prueba(zona: Zona, gravedad: Gravedad, latitud: float, longitud: float,
+                         descripcion: Descripcion) -> ReporteCreado:
     """Crea un archivo NUEVO datos/reportes_prueba/RP-NN.json con un reporte DE PRUEBA del simulacro; no
     modifica ni borra nada existente. zona: uno de los 6 distritos. gravedad: leve, moderado, grave o
     colapso. latitud y longitud: grados decimales dentro de la región Arequipa (latitud -17.30 a -14.60,
