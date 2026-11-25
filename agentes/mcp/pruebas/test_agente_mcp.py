@@ -26,7 +26,7 @@ def test_el_adaptador_descubre_el_catalogo_y_la_escritura_por_las_anotaciones(h)
     assert list(h.catalogo()) == ["reportes_por_zona", "prioridades", "ejecutar_pruebas", "crear_reporte_prueba",
                                   "leer_recurso"]
     assert h.herramientas_de_escritura() == {"crear_reporte_prueba"}
-    assert h.catalogo()["prioridades"].startswith("prioridades(limite, incluir_pruebas): Ordena las zonas")
+    assert h.catalogo()["prioridades"].startswith("prioridades(limite, incluir_pruebas): Ranking de zonas")
 
 
 def test_el_adaptador_entrega_errores_y_recursos_como_observaciones(h):

@@ -102,12 +102,14 @@ class ReporteCreado(TypedDict):
 
 
 # ---------------------------------------------------------------- HERRAMIENTAS
+# E6: descripciones optimizadas (más breves, sin repetir lo que dice el esquema ni detalles internos
+# como la ruta del archivo) y sin outputSchema en ejecutar_pruebas, que devuelve una sola línea.
+# La versión anterior (E2) y la medición están en ../protocolo.md.
 @mcp.tool(title="Reportes de una zona", annotations=SOLO_LECTURA)
 def reportes_por_zona(zona: Zona, gravedad: Gravedad = "") -> list[dict]:
-    """Lista los reportes del simulacro de un distrito de Arequipa. zona: Cercado, Yanahuara, Cayma,
-    Paucarpata, Mariano Melgar o Socabaya (sin distinguir mayúsculas). gravedad (opcional): leve, moderado,
-    grave o colapso; vacío devuelve todas. Devuelve como máximo 20 reportes con id, gravedad, tiene_foto,
-    latitud, longitud y fecha; los reportes de prueba vienen con "prueba": true."""
+    """Reportes del simulacro de una zona (máx. 20): id, gravedad, tiene_foto, latitud, longitud, fecha y
+    prueba. zona: Cercado, Yanahuara, Cayma, Paucarpata, Mariano Melgar o Socabaya. gravedad (opcional):
+    leve, moderado, grave o colapso."""
     z = _zona(zona)
     g = _gravedad(gravedad) if gravedad else None
     filas = [r for r in _reportes(incluir_pruebas=True) if r["zona"] == z and (g is None or r["gravedad"] == g)]
@@ -117,10 +119,9 @@ def reportes_por_zona(zona: Zona, gravedad: Gravedad = "") -> list[dict]:
 
 @mcp.tool(title="Prioridad de las zonas", annotations=SOLO_LECTURA)
 def prioridades(limite: int = 5, incluir_pruebas: bool = False) -> Prioridades:
-    """Ordena las zonas de mayor a menor puntaje con la regla de RF-03: suma de pesos por gravedad (leve 1,
-    moderado 2, grave 4, colapso 4), un voto por dispositivo y zona, y un reporte sin foto aporta solo 1.
-    limite: entre 1 y 6. incluir_pruebas: también cuenta los reportes creados con crear_reporte_prueba.
-    Devuelve la regla y la lista de zonas con puntaje, cantidad de reportes y cuántos no tienen foto."""
+    """Ranking de zonas por puntaje (RF-03): leve 1, moderado 2, grave 4, colapso 4; un voto por
+    dispositivo; un reporte sin foto suma 1. limite: 1 a 6. incluir_pruebas: cuenta también los
+    reportes de prueba."""
     if not 1 <= limite <= len(ZONAS):
         raise ToolError(f"limite debe estar entre 1 y {len(ZONAS)}; recibido {limite}")
     datos = _reportes(incluir_pruebas)
@@ -134,10 +135,9 @@ def prioridades(limite: int = 5, incluir_pruebas: bool = False) -> Prioridades:
     return {"regla": regla, "incluye_pruebas": incluir_pruebas, "zonas": zonas}
 
 
-@mcp.tool(title="Ejecutar pruebas del proyecto", annotations=SOLO_LECTURA)
+@mcp.tool(title="Ejecutar pruebas del proyecto", annotations=SOLO_LECTURA, structured_output=False)
 def ejecutar_pruebas() -> str:
-    """Ejecuta la suite de pruebas (pytest) de SismoReporta y devuelve la línea de resumen, por ejemplo
-    "167 passed in 4.4s". No modifica archivos."""
+    """Ejecuta pytest del proyecto y devuelve el resumen. No modifica archivos."""
     r = subprocess.run([sys.executable, "-m", "pytest", "-q", "--no-header", "-p", "no:cacheprovider", "tests"],
                        cwd=RAIZ, capture_output=True, text=True, timeout=180, stdin=subprocess.DEVNULL)
     return (r.stdout.strip().splitlines() or ["(sin salida)"])[-1]
@@ -148,11 +148,9 @@ def ejecutar_pruebas() -> str:
                                       open_world_hint=False))
 def crear_reporte_prueba(zona: Zona, gravedad: Gravedad, latitud: float, longitud: float,
                          descripcion: Descripcion) -> ReporteCreado:
-    """Crea un archivo NUEVO datos/reportes_prueba/RP-NN.json con un reporte DE PRUEBA del simulacro; no
-    modifica ni borra nada existente. zona: uno de los 6 distritos. gravedad: leve, moderado, grave o
-    colapso. latitud y longitud: grados decimales dentro de la región Arequipa (latitud -17.30 a -14.60,
-    longitud -75.10 a -70.80). descripcion: 10 a 280 caracteres, sin datos personales.
-    Devuelve el id creado y la ruta del archivo."""
+    """Crea un reporte DE PRUEBA nuevo (RP-NN); no modifica ni borra nada. zona y gravedad: valores de
+    reportes_por_zona. latitud (-17.30 a -14.60) y longitud (-75.10 a -70.80) en grados decimales
+    negativos. descripcion: 10 a 280 caracteres, sin datos personales."""
     z, g = _zona(zona), _gravedad(gravedad)
     if not ubicacion_en_arequipa((latitud, longitud)):
         raise ToolError(f"Ubicación ({latitud}, {longitud}) fuera de la región Arequipa: use latitud entre "

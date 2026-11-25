@@ -127,17 +127,24 @@ def diagrama(llamadas, notificaciones, humanas=()) -> str:
     return "\n".join(lineas) + "\n"
 
 
+def visible_al_modelo(t: dict) -> str:
+    """Lo que un host entrega al modelo como definición de cada herramienta: nombre, descripción y
+    esquema de entrada. El outputSchema y las anotaciones los usa el host, no el modelo."""
+    return json.dumps({k: t[k] for k in ("name", "description", "inputSchema") if k in t}, ensure_ascii=False)
+
+
 def costo_catalogo(llamadas) -> dict:
     lista = next((c for c in llamadas if c["metodo"] == "tools/list"), None)
     if not lista:
         return {}
     tools = lista["respuesta"]["mensaje"]["result"]["tools"]
     por_herramienta = {t["name"]: {"caracteres": len(json.dumps(t, ensure_ascii=False)),
-                                   "tokens": tokens(json.dumps(t, ensure_ascii=False)),
+                                   "tokens_modelo": tokens(visible_al_modelo(t)),
                                    "descripcion_tokens": tokens(t.get("description", ""))} for t in tools}
     total = json.dumps(tools, ensure_ascii=False)
+    modelo = "".join(visible_al_modelo(t) for t in tools)
     return {"herramientas": len(tools), "caracteres": len(total), "tokens": tokens(total),
-            "por_herramienta": por_herramienta}
+            "caracteres_modelo": len(modelo), "tokens_modelo": tokens(modelo), "por_herramienta": por_herramienta}
 
 
 def metricas(eventos, llamadas) -> dict:
@@ -171,10 +178,13 @@ def tabla(m: dict) -> str:
     filas += [f"| {k} | {v['llamadas']} | {v['promedio']} | {v['max']} |" for k, v in m["latencia_ms"].items()]
     cat = m["catalogo"]
     if cat:
-        filas += ["", f"Catálogo (`tools/list`): {cat['herramientas']} herramientas, {cat['caracteres']} caracteres, "
-                      f"**≈ {cat['tokens']} tokens** en cada llamada al modelo.", "",
-                  "| Herramienta | Caracteres | Tokens (≈) | Tokens de la descripción (≈) |", "|---|---|---|---|"]
-        filas += [f"| {n} | {v['caracteres']} | {v['tokens']} | {v['descripcion_tokens']} |"
+        filas += ["", f"Catálogo: {cat['herramientas']} herramientas. La respuesta de `tools/list` ocupa "
+                      f"{cat['caracteres']} caracteres (≈ {cat['tokens']} tokens); lo que el host entrega al modelo "
+                      f"(nombre, descripción e inputSchema) ocupa {cat['caracteres_modelo']} caracteres, "
+                      f"**≈ {cat['tokens_modelo']} tokens en cada llamada al modelo**.", "",
+                  "| Herramienta | Caracteres en tools/list | Tokens para el modelo (≈) | Tokens de la descripción (≈) |",
+                  "|---|---|---|---|"]
+        filas += [f"| {n} | {v['caracteres']} | {v['tokens_modelo']} | {v['descripcion_tokens']} |"
                   for n, v in cat["por_herramienta"].items()]
     return "\n".join(filas) + "\n"
 
