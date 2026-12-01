@@ -57,12 +57,19 @@ El diseño completo está en [agentes/mcp/diseno/catalogo-mcp.md](../../../agent
 
 **Cómo se conecta:**
 - **El agente del Lab 10:** un adaptador (`herramientas_mcp.py`) con la misma interfaz que sus herramientas locales, así que el núcleo, el contrato y la política no cambian.
-- **Los hosts:** `.vscode/mcp.json`. En el repositorio, el servidor pasa por el espía de stdio para dejar la traza.
+- **Los hosts:** `.mcp.json` para Claude Code, el host de E5. En el repositorio, el servidor pasa por el espía de stdio para dejar la traza.
 
 ## Evidencia
-- **Pruebas:** 31 pruebas en `agentes/mcp/pruebas`, sin LLM ni red. Fijan el catálogo, la única escritura, la salida estructurada, los errores, los recursos, el adaptador, la política y el auditor.
-- **MCP Inspector:** el mismo servidor atiende al Inspector, que usa el ciclo antiguo (`initialize` 2025-11-25), y al cliente actual (`server/discover` 2026-07-28) sin cambios ([inspector.md](../../../agentes/mcp/pruebas/inspector.md) y [protocolo.md](../../../agentes/mcp/protocolo.md)).
-- **El agente del Lab 10:** resolvió la consulta del simulacro vía MCP, con aprobación humana de la escritura y un error de herramienta que corrigió solo. Las métricas del tráfico están en [protocolo.md](../../../agentes/mcp/protocolo.md).
+- **Pruebas:** 35 pruebas en `agentes/mcp/pruebas` (34 pasan y 1 `xfail` estricto documenta el límite del auditor), sin LLM ni red. Fijan el catálogo, la única escritura, la salida estructurada, los errores, los recursos, los prompts, el adaptador, la política, el auditor y la reproducción de las 2 trayectorias grabadas.
+- **MCP Inspector:** el mismo servidor atiende al Inspector, que usa el ciclo antiguo (`initialize` 2025-11-25), y al cliente actual (`server/discover` 2026-07-28) sin cambios ([inspector.md](../../../agentes/mcp/pruebas/inspector.md) y [protocolo.md](../../../agentes/mcp/protocolo.md) §3).
+- **El agente del Lab 10 vía MCP:**
+  - Resolvió la consulta del simulacro en 5 decisiones (4 `tools/call`), con aprobación humana de la escritura.
+  - En la segunda ejecución corrigió solo un error de herramienta provocado (gravedad "moderada").
+  - Las llamadas tardan entre 2 y 30 ms por stdio. Arrancar el servidor cuesta alrededor de 1,6 s.
+- **El host real:** Claude Code 2.1.333 respondió 5 consultas, una con el prompt del servidor y otra con la escritura aprobada. El uso real encontró 2 defectos que se corrigieron ([uso-en-host.md](../../../agentes/mcp/uso-en-host.md)):
+  - el corte de los argumentos del prompt en el primer espacio;
+  - la falta del dispositivo en la salida.
+- **El catálogo optimizado:** cuesta alrededor de 508 tokens por llamada al modelo frente a 630, un 19 % menos, y el agente eligió las mismas herramientas.
 - **La auditoría:**
   - El servidor propio quedó sin hallazgos después de agregar `maxLength`.
   - El servidor de terceros `clima_mcp.py` tiene 2 hallazgos ALTA (envenenamiento) y se rechazó ([seguridad.md](../../../agentes/mcp/seguridad.md)).
@@ -84,15 +91,16 @@ El diseño completo está en [agentes/mcp/diseno/catalogo-mcp.md](../../../agent
 
 ## Consecuencias
 **Positivas:**
-- **Un servidor, muchos hosts (N + M):** el mismo catálogo sirve al agente propio, a Copilot y al Inspector.
+- **Un servidor, muchos hosts (N + M):** el mismo catálogo sirve al agente propio, a Claude Code y al Inspector sin cambios.
 - **La lógica no se duplica:** el servidor llama al dominio.
 - **La escritura no puede causar daño irreversible:** solo crea archivos de prueba que se borran a mano.
 - **Todo es reproducible y auditable:** pruebas de contrato en CI, trazas JSON-RPC, diagrama de secuencia generado y auditoría del catálogo.
 
 **Negativas y riesgos:**
-- **El catálogo cuesta contexto en cada llamada al modelo**, alrededor de 500 a 630 tokens según la versión ([protocolo.md](../../../agentes/mcp/protocolo.md)). Cada herramienta nueva debe justificar ese costo.
+- **El catálogo cuesta contexto en cada llamada al modelo**, alrededor de 514 tokens con la versión final y 630 con la original ([protocolo.md](../../../agentes/mcp/protocolo.md)). Cada herramienta nueva debe justificar ese costo.
 - **Las anotaciones son pistas, no garantías:** solo se confía en ellas con servidores propios o aprobados.
 - **El humano aprueba antes de que el servidor valide:** puede aprobar una llamada que después falla, sin daño, pero gastando una aprobación.
 - **`ejecutar_pruebas` ejecuta el código del repositorio:** debe quitarse si el servidor se usa sobre un repositorio ajeno.
 - **El auditor por patrones se evade con una paráfrasis.** Se documenta con una prueba `xfail` y se complementa con la revisión humana del catálogo.
-- **Arrancar el servidor cuesta unos 0,7 s** (el primer `server/discover`); las llamadas posteriores, unos 2 a 9 ms por stdio.
+- **Arrancar el servidor cuesta entre 0,6 y 1,7 s** (el primer `server/discover`); las llamadas posteriores, entre 2 y 30 ms por stdio.
+- **La aprobación en el host cansa:** Claude Code pide permiso también para las lecturas. Conviene permitir solo las 3 de lectura y que la escritura siempre pregunte.

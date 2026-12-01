@@ -77,3 +77,17 @@ Son el texto que leerá el modelo. Cada una dice qué hace la herramienta, el fo
    Un error devuelve `isError: true` con un mensaje que dice cómo corregirlo.
 5. **Está anotada:** `readOnlyHint=False`, `destructiveHint=False`, `idempotentHint=False` y `openWorldHint=False`. El host y la política del agente (E4) piden **aprobación humana** antes de ejecutarla.
 6. **Se puede deshacer a mano:** borrar el archivo creado devuelve el sistema al estado anterior.
+
+## 4. Cambios al catálogo después de E1
+
+Las secciones anteriores son el diseño de E1. Las pruebas, el auditor, el host y el agente provocaron estos cambios:
+
+| Cambio | Origen | Evidencia |
+|---|---|---|
+| `maxLength` en `zona` (20), `gravedad` (10) y `descripcion` (280) | El auditor, regla nueva 2 (E7) | seguridad.md §1 |
+| Descripciones más breves, sin repetir el esquema ni la ruta interna del archivo; la escritura dice que las coordenadas son negativas; sin `outputSchema` en `ejecutar_pruebas` | La optimización de E6: ≈ 19 % menos de tokens por llamada al modelo | protocolo.md §4 |
+| "Un reporte sin foto vale 1, sea cual sea su gravedad", en lugar de "suma 1" | El agente advirtió la ambigüedad (E6) | protocolo.md §4 |
+| `reportes_por_zona` devuelve `dispositivo` | El host no podía explicar la regla de un voto por dispositivo (E5) | uso-en-host.md |
+| El prompt `resumen_indeci(limite="5")` calcula las prioridades en el servidor y ya no recibe el JSON | Claude Code corta los argumentos de un prompt en el primer espacio (E5) | uso-en-host.md |
+
+La escritura sigue siendo una sola, solo crea archivos y conserva sus anotaciones.
