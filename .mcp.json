@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "sismoreporta": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "agentes/mcp/cliente/espia.py",
+        "--traza", "agentes/mcp/trazas/host/mcp_trafico.jsonl",
+        "--",
+        "python", "agentes/mcp/servidor_mcp/sismoreporta_mcp.py"
+      ]
+    }
+  }
+}
