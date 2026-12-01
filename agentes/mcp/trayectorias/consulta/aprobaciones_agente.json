@@ -1,0 +1,14 @@
+[
+ {
+  "herramienta": "crear_reporte_prueba",
+  "args": {
+   "zona": "Cercado",
+   "gravedad": "moderado",
+   "latitud": -16.399,
+   "longitud": -71.537,
+   "descripcion": "Simulacro: brigada en campo confirma vivienda con daño de gravedad moderada en Cercado. Reporte de prueba, pendiente de evaluación en sitio."
+  },
+  "respuesta": "s",
+  "respuestas_invalidas": 0
+ }
+]

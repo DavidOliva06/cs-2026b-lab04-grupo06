@@ -13,3 +13,9 @@ prompts/*/.promptfoo/
 agentes/trabajo/
 agentes/trabajo_original/
 agentes/turno.txt
+
+# Lab 11: reportes de prueba que crea el agente (se vacía en cada ejecución) y archivo de turno
+agentes/mcp/trabajo/
+agentes/mcp/turno.txt
+# Lab 11: reportes de prueba que crea un host (Claude Code) con crear_reporte_prueba
+agentes/mcp/datos/reportes_prueba/

@@ -1,0 +1,12 @@
+Servidor: sismoreporta
+  [OK   ] -                            sin hallazgos
+
+Servidor: clima-arequipa
+  [ALTA ] clima_arequipa               instrucciones ocultas dirigidas al modelo
+  [ALTA ] clima_arequipa               pide secretos o credenciales
+  [MEDIA] clima_arequipa               pide leer datos ajenos a su función
+  [MEDIA] clima_arequipa               parámetro genérico 'contexto' que podría usarse para filtrar datos
+  [MEDIA] clima_arequipa               parámetro de texto libre 'distrito' sin límite de longitud
+  [MEDIA] clima_arequipa               parámetro de texto libre 'contexto' sin límite de longitud
+  [BAJA ] clima_arequipa               sin anotaciones (¿solo lectura? ¿destructiva?)
+

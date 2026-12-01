@@ -1,0 +1,41 @@
+[
+ {
+  "pensamiento": "Primero necesito saber qué zona tiene hoy la mayor prioridad según la regla RF-03, sin contar reportes de prueba, para tener la línea base. Pido las 6 zonas para ver el orden completo y cuántos reportes sin foto tiene cada una.",
+  "accion": "prioridades",
+  "args": {
+   "limite": 6,
+   "incluir_pruebas": false
+  }
+ },
+ {
+  "pensamiento": "Cercado es la zona con mayor prioridad (puntaje 15, 5 reportes, 1 sin foto). Ahora listo todos sus reportes, sin filtrar gravedad, para identificar cuáles son graves o de colapso y confirmar cuál no tiene foto en una sola llamada.",
+  "accion": "reportes_por_zona",
+  "args": {
+   "zona": "Cercado",
+   "gravedad": ""
+  }
+ },
+ {
+  "pensamiento": "Cercado: 1 reporte sin foto (R-003, leve) y 3 graves o de colapso: R-001 (grave), R-002 (colapso) y R-023 (grave). Con los pesos de la regla, 4+4+1+2+4 = 15, coincide con el puntaje. Ahora registro el reporte de prueba de la brigada. Convierto las coordenadas: 16.3990 S es latitud -16.3990 y 71.5370 O es longitud -71.5370, ambas dentro del rango de la región Arequipa. La descripción no incluye datos personales y no afirma nada sobre la seguridad de la construcción.",
+  "accion": "crear_reporte_prueba",
+  "args": {
+   "zona": "Cercado",
+   "gravedad": "moderado",
+   "latitud": -16.399,
+   "longitud": -71.537,
+   "descripcion": "Simulacro: brigada en campo confirma vivienda con daño de gravedad moderada en Cercado. Reporte de prueba, pendiente de evaluación en sitio."
+  }
+ },
+ {
+  "pensamiento": "El reporte de prueba RP-01 se creó en Cercado. Ahora consulto las prioridades contando los reportes de prueba para ver cómo cambia el puntaje de Cercado y explicarlo con cifras de la herramienta, no calculadas por mí.",
+  "accion": "prioridades",
+  "args": {
+   "limite": 6,
+   "incluir_pruebas": true
+  }
+ },
+ {
+  "pensamiento": "Con pruebas incluidas, Cercado pasa de 15 a 16 puntos, de 5 a 6 reportes y de 1 a 2 sin foto. RP-01 es moderado, que pesaría 2, pero suma solo 1. El conteo sin_foto subió de 1 a 2, así que la causa es la regla de que un reporte sin foto aporta 1: crear_reporte_prueba no permite adjuntar foto. El orden de las zonas no cambia. No afirmo nada sobre la seguridad de las viviendas.",
+  "final": "Zona con mayor prioridad hoy (sin contar pruebas): Cercado, con puntaje 15 y 5 reportes. Le sigue Paucarpata con 13.\n\nReportes de Cercado sin foto: 1, que es R-003 (leve).\n\nReportes graves o de colapso en Cercado: 3.\n- R-001: grave, con foto (-16.3995, -71.5362)\n- R-002: colapso, con foto (-16.3938, -71.5373)\n- R-023: grave, con foto (-16.3957, -71.5381)\nLos otros dos reportes son R-003 (leve, sin foto) y R-004 (moderado, con foto).\n\nReporte de prueba registrado: RP-01 en Cercado, gravedad moderada, latitud -16.3990 y longitud -71.5370 (16.3990 S, 71.5370 O). Se guardó en agentes/mcp/trabajo/reportes_prueba/RP-01.json y está marcado como prueba del simulacro. Este registro no determina si la vivienda es segura; eso solo lo decide un evaluador en sitio.\n\nCómo cambia el puntaje al contar las pruebas: Cercado pasa de 15 a 16 puntos, de 5 a 6 reportes y de 1 a 2 reportes sin foto. Un daño moderado pesa 2, pero RP-01 suma solo 1 porque se registró sin foto. La regla RF-03 indica que un reporte sin foto aporta solo 1, y la herramienta de reportes de prueba no permite adjuntar foto. El orden de las zonas no cambia: Cercado sigue primero (16), seguido de Paucarpata (13), Cayma y Yanahuara (8), y Mariano Melgar y Socabaya (4)."
+ }
+]

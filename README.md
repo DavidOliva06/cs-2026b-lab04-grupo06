@@ -101,6 +101,7 @@ flowchart TB
 - [ADR-003: PWA offline-first](docs/architecture/adr/003-pwa-offline-first.md)
 - [ADR-004: Puerto ConsultaZonasAsignadas](docs/architecture/adr/004-puerto-priorizacion-brigadas.md)
 - [ADR-010: Arquitectura del sistema agéntico](docs/architecture/adr/010-sistema-agentico.md) (Lab 10)
+- [ADR-011: Exposición de SismoReporta mediante un servidor MCP](docs/architecture/adr/011-servidor-mcp.md) (Lab 11)
 ## Diseño UML (Lab 05)
 
 Diseño detallado de la historia [HU-01: Enviar un reporte sin señal y sincronizarlo](docs/design/historia.md).
@@ -419,6 +420,63 @@ Cada estado es un valor de la traza (`agente/nucleo.py`). Una prueba verifica qu
 
 - **Pull Request:** uno solo (`lab10-agentes` → `main`). El laboratorio es individual, así que la revisión cruzada entre grupos no aplica. El humano revisó cada edición del agente desde la consola.
 - **Etiqueta:** `v1.0-agentes`.
+
+## Servidor MCP (Lab 11)
+
+**Qué hay:** un servidor **MCP** (Model Context Protocol) que publica las consultas del simulacro una sola vez para cualquier host, en [agentes/mcp/](agentes/mcp/).
+- **Base:** usa el SDK oficial de Python (`mcp` 2.3.0, protocolo 2026-07-28, stdio) y llama al código de dominio (RF-03, ISSUE-01): no duplica la regla de priorización. Los datos son ficticios.
+- **Herramientas:** `reportes_por_zona`, `prioridades` (salida estructurada) y `ejecutar_pruebas`, de solo lectura, y **una sola escritura**, `crear_reporte_prueba`, que solo crea archivos de prueba nuevos y pide aprobación humana.
+- **Recursos:** `sismoreporta://escala-danos`, `sismoreporta://zonas` y la plantilla `sismoreporta://adr/{numero}`.
+- **Prompts:** `resumen_indeci` y `revisar_cambio`.
+- **Clientes:** lo usan el agente del Lab 10 (mediante un adaptador, sin cambiar su núcleo) y **Claude Code** como host real ([.mcp.json](.mcp.json)).
+
+**Documentos:**
+- Diseño: [catálogo](agentes/mcp/diseno/catalogo-mcp.md).
+- Decisión de arquitectura: [ADR-011](docs/architecture/adr/011-servidor-mcp.md).
+- Pruebas con MCP Inspector: [capturas comentadas](agentes/mcp/pruebas/inspector.md).
+- Uso en un host real: [5 consultas en Claude Code](agentes/mcp/uso-en-host.md).
+- Análisis del protocolo: [protocolo.md](agentes/mcp/protocolo.md), con el diagrama, las métricas y la optimización del catálogo.
+- Seguridad: [seguridad.md](agentes/mcp/seguridad.md), con la auditoría y la lista de verificación.
+- Registro de interacciones: [bitácora](agentes/mcp/bitacora-ia.md).
+
+```bash
+pip install "mcp==2.3.0"
+python -m pytest -q agentes/mcp/pruebas                          # contrato, adaptador, política y auditor (sin LLM ni red)
+python agentes/mcp/cliente/explorar.py                           # host mínimo: descubre el catálogo y lo prueba
+npx @modelcontextprotocol/inspector python agentes/mcp/servidor_mcp/sismoreporta_mcp.py
+python agentes/mcp/agente/consultar.py --modelo grabado          # reproduce la consulta del agente vía MCP
+python agentes/mcp/cliente/traza_mcp.py agentes/mcp/trazas/consulta/mcp_trafico.jsonl   # diagrama y métricas
+python agentes/mcp/cliente/auditar.py                            # auditoría: servidor propio y de terceros
+```
+
+### Secuencia generada de la traza (agente del Lab 10 vía MCP)
+
+![Secuencia de la consulta](agentes/mcp/trazas/consulta/secuencia.png)
+
+### Métricas y optimización del catálogo
+
+| Medida | Catálogo original | Catálogo optimizado |
+|---|---|---|
+| Catálogo que ve el modelo, por llamada | ≈ 630 tokens | **≈ 508 tokens (−19 %)** |
+| Tokens de las descripciones | ≈ 335 | ≈ 193 (−42 %) |
+| Herramientas que eligió el agente | prioridades → reportes_por_zona → crear_reporte_prueba → prioridades | La misma secuencia, más 1 reintento por un error provocado y corregido |
+| `tools/call`: promedio y máximo | 12,0 ms y 30,2 ms | 12,6 ms y 25,4 ms |
+
+**Hallazgos:**
+- **Lo que se repite en cada llamada al modelo es el catálogo,** no el protocolo: arrancar el servidor cuesta alrededor de 1,6 s y cada llamada, entre 2 y 30 ms.
+- **Una descripción más corta resultó ambigua.** El agente advirtió que "sin foto suma 1" se podía leer como gravedad + 1, y se corrigió.
+- **El uso en Claude Code encontró 2 defectos que las pruebas no veían:**
+  - el host corta en el primer espacio los argumentos de un prompt;
+  - a la salida le faltaba el dispositivo.
+- **Auditoría:**
+  - El servidor de terceros `clima_mcp.py` tiene 2 hallazgos ALTA (envenenamiento) y no se conecta.
+  - Una regla nueva encontró textos sin `maxLength` en el servidor propio, que ya están corregidos.
+
+### Revisión y entrega
+
+- **Pull Request:** uno solo (`lab11-mcp` → `main`). El laboratorio es individual.
+- **CI:** el workflow [agentes.yml](.github/workflows/agentes.yml) ejecuta las pruebas del servidor y reproduce las 2 trayectorias del agente vía MCP.
+- **Etiqueta:** `v1.1-mcp`.
 
 ## Reflexión sobre el uso de la IA (5–8 líneas)
 La IA seleccionada en este caso Claude Opus 5.5 y Claude Sonnet 5.5, se encargaron de la creacion de los diagramas, el analisis de los drivers iniciales, y la construccion de la matriz de decision, ademas ayudaron a automatizar procesos como la conversion de texto a markdown.

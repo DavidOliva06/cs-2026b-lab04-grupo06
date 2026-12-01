@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    actor U as Humano
+    participant H as Agente del Lab 10 (host + cliente MCP)
+    participant S as Servidor sismoreporta (stdio)
+    H->>S: server/discover
+    S-->>H: servidor sismoreporta, versión 2026-07-28 (1656.5 ms)
+    H->>S: tools/list
+    S-->>H: 4 herramientas (4.5 ms)
+    H->>S: tools/call prioridades(limite=6, incluir_pruebas=False)
+    S-->>H: structuredContent: Cercado 15, Paucarpata 13, Cayma 8, Yana… (7.3 ms)
+    H->>S: tools/call reportes_por_zona(zona=Cercado, gravedad=)
+    S-->>H: structuredContent: 5 reporte(s): R-001, R-002, R-003, R-004, R-… (5.6 ms)
+    Note over U,H: humano aprueba crear_reporte_prueba (s)
+    H->>S: tools/call crear_reporte_prueba(zona=Cercado, gravedad=moderado, latit…
+    S-->>H: structuredContent: creado RP-01 (5.1 ms)
+    H->>S: tools/call prioridades(limite=6, incluir_pruebas=True)
+    S-->>H: structuredContent: Cercado 16, Paucarpata 13, Cayma 8, Yana… (con pruebas) (30.2 ms)

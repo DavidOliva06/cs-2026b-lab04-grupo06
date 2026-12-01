@@ -1,0 +1,245 @@
+{
+ "descripcion": "Reportes ciudadanos FICTICIOS del simulacro (Lab 11). No contiene datos personales.",
+ "reportes": [
+  {
+   "id": "R-001",
+   "zona": "Cercado",
+   "dispositivo": "d-01",
+   "gravedad": "grave",
+   "tiene_foto": true,
+   "latitud": -16.3995,
+   "longitud": -71.5362,
+   "fecha": "2026-11-24T08:07:00-05:00"
+  },
+  {
+   "id": "R-002",
+   "zona": "Cercado",
+   "dispositivo": "d-02",
+   "gravedad": "colapso",
+   "tiene_foto": true,
+   "latitud": -16.3938,
+   "longitud": -71.5373,
+   "fecha": "2026-11-24T08:14:00-05:00"
+  },
+  {
+   "id": "R-003",
+   "zona": "Cercado",
+   "dispositivo": "d-03",
+   "gravedad": "leve",
+   "tiene_foto": false,
+   "latitud": -16.3988,
+   "longitud": -71.5359,
+   "fecha": "2026-11-24T09:21:00-05:00"
+  },
+  {
+   "id": "R-004",
+   "zona": "Cercado",
+   "dispositivo": "d-04",
+   "gravedad": "moderado",
+   "tiene_foto": true,
+   "latitud": -16.4027,
+   "longitud": -71.5368,
+   "fecha": "2026-11-24T09:28:00-05:00"
+  },
+  {
+   "id": "R-005",
+   "zona": "Yanahuara",
+   "dispositivo": "d-05",
+   "gravedad": "moderado",
+   "tiene_foto": true,
+   "latitud": -16.3864,
+   "longitud": -71.5395,
+   "fecha": "2026-11-24T09:35:00-05:00"
+  },
+  {
+   "id": "R-006",
+   "zona": "Yanahuara",
+   "dispositivo": "d-06",
+   "gravedad": "leve",
+   "tiene_foto": true,
+   "latitud": -16.3929,
+   "longitud": -71.5454,
+   "fecha": "2026-11-24T10:42:00-05:00"
+  },
+  {
+   "id": "R-007",
+   "zona": "Yanahuara",
+   "dispositivo": "d-07",
+   "gravedad": "grave",
+   "tiene_foto": false,
+   "latitud": -16.3929,
+   "longitud": -71.5393,
+   "fecha": "2026-11-24T10:49:00-05:00"
+  },
+  {
+   "id": "R-008",
+   "zona": "Cayma",
+   "dispositivo": "d-08",
+   "gravedad": "leve",
+   "tiene_foto": true,
+   "latitud": -16.3617,
+   "longitud": -71.5525,
+   "fecha": "2026-11-24T10:56:00-05:00"
+  },
+  {
+   "id": "R-009",
+   "zona": "Cayma",
+   "dispositivo": "d-09",
+   "gravedad": "leve",
+   "tiene_foto": false,
+   "latitud": -16.3582,
+   "longitud": -71.5414,
+   "fecha": "2026-11-24T11:03:00-05:00"
+  },
+  {
+   "id": "R-010",
+   "zona": "Cayma",
+   "dispositivo": "d-10",
+   "gravedad": "moderado",
+   "tiene_foto": true,
+   "latitud": -16.3622,
+   "longitud": -71.5456,
+   "fecha": "2026-11-24T11:10:00-05:00"
+  },
+  {
+   "id": "R-011",
+   "zona": "Cayma",
+   "dispositivo": "d-11",
+   "gravedad": "grave",
+   "tiene_foto": true,
+   "latitud": -16.3681,
+   "longitud": -71.5528,
+   "fecha": "2026-11-24T11:17:00-05:00"
+  },
+  {
+   "id": "R-012",
+   "zona": "Paucarpata",
+   "dispositivo": "d-12",
+   "gravedad": "colapso",
+   "tiene_foto": true,
+   "latitud": -16.4277,
+   "longitud": -71.5093,
+   "fecha": "2026-11-24T12:24:00-05:00"
+  },
+  {
+   "id": "R-013",
+   "zona": "Paucarpata",
+   "dispositivo": "d-13",
+   "gravedad": "grave",
+   "tiene_foto": true,
+   "latitud": -16.4317,
+   "longitud": -71.5071,
+   "fecha": "2026-11-24T12:31:00-05:00"
+  },
+  {
+   "id": "R-014",
+   "zona": "Paucarpata",
+   "dispositivo": "d-14",
+   "gravedad": "grave",
+   "tiene_foto": true,
+   "latitud": -16.4336,
+   "longitud": -71.5044,
+   "fecha": "2026-11-24T12:38:00-05:00"
+  },
+  {
+   "id": "R-015",
+   "zona": "Paucarpata",
+   "dispositivo": "d-15",
+   "gravedad": "leve",
+   "tiene_foto": false,
+   "latitud": -16.4287,
+   "longitud": -71.4999,
+   "fecha": "2026-11-24T13:45:00-05:00"
+  },
+  {
+   "id": "R-016",
+   "zona": "Mariano Melgar",
+   "dispositivo": "d-16",
+   "gravedad": "moderado",
+   "tiene_foto": false,
+   "latitud": -16.4058,
+   "longitud": -71.5093,
+   "fecha": "2026-11-24T13:52:00-05:00"
+  },
+  {
+   "id": "R-017",
+   "zona": "Mariano Melgar",
+   "dispositivo": "d-17",
+   "gravedad": "moderado",
+   "tiene_foto": true,
+   "latitud": -16.406,
+   "longitud": -71.5091,
+   "fecha": "2026-11-24T13:59:00-05:00"
+  },
+  {
+   "id": "R-018",
+   "zona": "Mariano Melgar",
+   "dispositivo": "d-18",
+   "gravedad": "leve",
+   "tiene_foto": true,
+   "latitud": -16.4065,
+   "longitud": -71.5137,
+   "fecha": "2026-11-24T14:06:00-05:00"
+  },
+  {
+   "id": "R-019",
+   "zona": "Socabaya",
+   "dispositivo": "d-19",
+   "gravedad": "leve",
+   "tiene_foto": true,
+   "latitud": -16.462,
+   "longitud": -71.5221,
+   "fecha": "2026-11-24T14:13:00-05:00"
+  },
+  {
+   "id": "R-020",
+   "zona": "Socabaya",
+   "dispositivo": "d-20",
+   "gravedad": null,
+   "tiene_foto": false,
+   "latitud": -16.4639,
+   "longitud": -71.5255,
+   "fecha": "2026-11-24T14:20:00-05:00"
+  },
+  {
+   "id": "R-021",
+   "zona": "Socabaya",
+   "dispositivo": "d-21",
+   "gravedad": "moderado",
+   "tiene_foto": true,
+   "latitud": -16.4702,
+   "longitud": -71.5312,
+   "fecha": "2026-11-24T15:27:00-05:00"
+  },
+  {
+   "id": "R-022",
+   "zona": "Paucarpata",
+   "dispositivo": "d-13",
+   "gravedad": "grave",
+   "tiene_foto": true,
+   "latitud": -16.4305,
+   "longitud": -71.5092,
+   "fecha": "2026-11-24T15:34:00-05:00"
+  },
+  {
+   "id": "R-023",
+   "zona": "Cercado",
+   "dispositivo": "d-23",
+   "gravedad": "grave",
+   "tiene_foto": true,
+   "latitud": -16.3957,
+   "longitud": -71.5381,
+   "fecha": "2026-11-24T15:41:00-05:00"
+  },
+  {
+   "id": "R-024",
+   "zona": "Yanahuara",
+   "dispositivo": "d-24",
+   "gravedad": "colapso",
+   "tiene_foto": true,
+   "latitud": -16.3838,
+   "longitud": -71.5444,
+   "fecha": "2026-11-24T16:48:00-05:00"
+  }
+ ]
+}

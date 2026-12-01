@@ -2,6 +2,11 @@
 
 Adaptación a SismoReporta (Lab 10, E2): la ruta protegida se compara ya normalizada, así que
 "tests\\x.py", "./tests/x.py" o "src/../tests/x.py" también quedan bloqueadas.
+
+Política ampliada (Lab 11, E4): requieren_aprobacion es el conjunto de herramientas que pasan por el
+humano antes de ejecutarse. Con el servidor MCP se deriva de las anotaciones
+(HerramientasMCP.herramientas_de_escritura()), así que crear_reporte_prueba pide aprobación sin
+que la política conozca su nombre. editar_archivo sigue pidiendo aprobación como en el Lab 10.
 """
 import posixpath, re
 from dataclasses import dataclass, field
@@ -24,6 +29,7 @@ class Politica:
     max_pasos: int = 15
     # E6: en el original era un atributo de clase y no se podía pasar al crear la política.
     aprobar_edicion: Optional[Callable[[dict], bool]] = None   # humano en el circuito (human-in-the-loop)
+    requieren_aprobacion: set = field(default_factory=set)      # Lab 11: herramientas que escriben (MCP)
 
     def evaluar(self, accion: str, args: dict, paso: int) -> Decision:
         if paso > self.max_pasos:
@@ -41,9 +47,16 @@ class Politica:
             if (ruta + "/").startswith(self.rutas_protegidas):
                 return Decision(False, f"Ruta protegida: {ruta}")
             if self.aprobar_edicion:                                  # ESPERANDO_APROBACION
-                if not self.aprobar_edicion(args):
-                    motivo = getattr(self.aprobar_edicion, "ultimo_motivo", "")
-                    return Decision(False, "El revisor humano rechazó la edición"
-                                    + (f". Motivo: {motivo}" if motivo else ""), aprobacion="n")
-                return Decision(True, aprobacion="s")
+                return self._preguntar(args, "la edición")
+        if accion in self.requieren_aprobacion:                       # Lab 11: escritura vía MCP
+            if not self.aprobar_edicion:                              # sin humano no se escribe
+                return Decision(False, f"{accion} escribe y requiere aprobación humana, pero no hay aprobador")
+            return self._preguntar({"herramienta": accion, "args": args}, f"la llamada a {accion}")
         return Decision(True)
+
+    def _preguntar(self, args: dict, que: str) -> Decision:
+        if not self.aprobar_edicion(args):
+            motivo = getattr(self.aprobar_edicion, "ultimo_motivo", "")
+            return Decision(False, f"El revisor humano rechazó {que}" + (f". Motivo: {motivo}" if motivo else ""),
+                            aprobacion="n")
+        return Decision(True, aprobacion="s")
