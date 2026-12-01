@@ -1,0 +1,60 @@
+{
+ "mensajes": 7,
+ "bytes": 5024,
+ "bytes_host_a_servidor": 355,
+ "bytes_servidor_a_host": 4669,
+ "duracion_s": 0.715,
+ "latencia_ms": {
+  "initialize": {
+   "llamadas": 1,
+   "promedio": 707.6,
+   "max": 707.6
+  },
+  "tools/list": {
+   "llamadas": 1,
+   "promedio": 2.3,
+   "max": 2.3
+  },
+  "tools/call": {
+   "llamadas": 1,
+   "promedio": 2.2,
+   "max": 2.2
+  }
+ },
+ "herramientas_llamadas": {
+  "prioridades": 1
+ },
+ "errores_de_herramienta": 0,
+ "errores_json_rpc": 0,
+ "host": "mcp 0.1.0",
+ "suscripciones": 0,
+ "catalogo": {
+  "herramientas": 4,
+  "caracteres": 3639,
+  "tokens": 910,
+  "caracteres_modelo": 2017,
+  "tokens_modelo": 504,
+  "por_herramienta": {
+   "reportes_por_zona": {
+    "caracteres": 856,
+    "tokens_modelo": 135,
+    "descripcion_tokens": 58
+   },
+   "prioridades": {
+    "caracteres": 1261,
+    "tokens_modelo": 120,
+    "descripcion_tokens": 50
+   },
+   "ejecutar_pruebas": {
+    "caracteres": 315,
+    "tokens_modelo": 52,
+    "descripcion_tokens": 18
+   },
+   "crear_reporte_prueba": {
+    "caracteres": 1199,
+    "tokens_modelo": 197,
+    "descripcion_tokens": 64
+   }
+  }
+ }
+}

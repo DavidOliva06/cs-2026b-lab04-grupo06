@@ -1,0 +1,36 @@
+sequenceDiagram
+    autonumber
+    participant H as Claude Code 2.1.333 (host + cliente MCP)
+    participant S as Servidor sismoreporta (stdio)
+    H->>S: server/discover
+    S-->>H: servidor sismoreporta, versión 2026-07-28 (1604.1 ms)
+    H->>S: subscriptions/listen (cambios de herramientas, prompts y recursos)
+    Note over H,S: la suscripción queda abierta hasta cerrar la sesión
+    S-)H: notifications/subscriptions/acknowledged
+    H->>S: server/discover
+    S-->>H: servidor sismoreporta, versión 2026-07-28 (1.8 ms)
+    H->>S: prompts/list
+    S-->>H: OK (2.8 ms)
+    H->>S: resources/list
+    S-->>H: OK (2.9 ms)
+    H->>S: tools/list
+    S-->>H: 4 herramientas (5.5 ms)
+    H->>S: tools/call prioridades(limite=6)
+    S-->>H: structuredContent: Cercado 15, Paucarpata 13, Cayma 8, Yana… (9.7 ms)
+    H->>S: tools/call reportes_por_zona(zona=Cercado)
+    S-->>H: structuredContent: 5 reporte(s): R-001, R-002, R-003, R-004, R-… (4.7 ms)
+    H->>S: tools/call reportes_por_zona(zona=Paucarpata)
+    S-->>H: structuredContent: 5 reporte(s): R-012, R-013, R-014, R-015, R-… (4.6 ms)
+    H->>S: tools/call reportes_por_zona(zona=Paucarpata, gravedad=grave)
+    S-->>H: structuredContent: 3 reporte(s): R-013, R-014, R-022 (5.0 ms)
+    H->>S: tools/call reportes_por_zona(zona=Paucarpata, gravedad=colapso)
+    S-->>H: structuredContent: 1 reporte(s): R-012 (3.5 ms)
+    H->>S: prompts/get resumen_indeci
+    S-->>H: OK (5.4 ms)
+    H->>S: tools/call reportes_por_zona(zona=Yanahuara)
+    S-->>H: structuredContent: 4 reporte(s): R-005, R-006, R-007, R-024 (6.1 ms)
+    H->>S: tools/call crear_reporte_prueba(zona=Yanahuara, gravedad=leve, latitud…
+    S-->>H: structuredContent: creado RP-01 (4.9 ms)
+    H->>S: tools/call reportes_por_zona(zona=Miraflores)
+    S-->>H: isError: Zona desconocida 'Miraflores'. Valores vál… (19.0 ms)
+    Note over H,S: error de herramienta (isError): llega al modelo como resultado

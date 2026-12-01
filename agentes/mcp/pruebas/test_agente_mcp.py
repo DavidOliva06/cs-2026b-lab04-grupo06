@@ -84,7 +84,8 @@ def test_las_trayectorias_grabadas_se_reproducen(etiqueta, tmp_path, monkeypatch
     if not (tray / "agente.json").exists():
         pytest.skip(f"sin trayectoria {etiqueta}")
     monkeypatch.setattr(consultar, "TRABAJO", tmp_path / "reportes_prueba")
-    respuesta = consultar.ejecutar("grabado", etiqueta, tray=tray, trazas=tmp_path / "trazas")
+    consulta = consultar.CONSULTA + (consultar.PRUEBA_DE_ERROR if etiqueta == "optimizado" else "")
+    respuesta = consultar.ejecutar("grabado", etiqueta, consulta, tray=tray, trazas=tmp_path / "trazas")
     assert respuesta != "(sin respuesta final)"
     creados = [json.loads(f.read_text(encoding="utf-8")) for f in (tmp_path / "reportes_prueba").glob("RP-*.json")]
     assert creados and all(r["prueba"] for r in creados)

@@ -3,7 +3,8 @@
 Uso, desde la raíz del repositorio:
     python agentes/mcp/agente/consultar.py --modelo interactivo          # E4: decide su asistente de IA
     python agentes/mcp/agente/consultar.py --modelo grabado              # reproduce lo grabado (CI)
-    python agentes/mcp/agente/consultar.py --modelo interactivo --etiqueta optimizado   # E6: catálogo optimizado
+    python agentes/mcp/agente/consultar.py --modelo interactivo --etiqueta optimizado --provocar-error
+        # E6: catálogo optimizado; además provoca un error de herramienta para ver si el agente se corrige (E4)
 
 Qué se reutiliza del Lab 10 sin cambios: el núcleo ReAct (agente/nucleo.py), el contrato, los modelos
 (ModeloInteractivo y ModeloGrabado), la aprobación humana y el formato del protocolo.
@@ -39,6 +40,14 @@ CONSULTA = (
     "y cuáles son graves o de colapso? La brigada que llegó a esa zona confirmó una vivienda con daño de "
     "gravedad moderada en las coordenadas 16.3990 S, 71.5370 O: regístrala como reporte de prueba del "
     "simulacro. Al final, dime cómo cambia el puntaje de la zona cuando se cuentan los reportes de prueba y por qué."
+)
+
+# E4 pide documentar un error de herramienta que el agente corrija solo. En la primera ejecución el agente
+# no cometió ninguno, así que en la segunda se provoca uno, a la vista en el objetivo (guía, E4.3).
+PRUEBA_DE_ERROR = (
+    "\n\nNota del evaluador (prueba del manejo de errores): en tu PRIMERA llamada a crear_reporte_prueba usa la "
+    "gravedad tal como la escribió la brigada, \"moderada\", sin normalizarla. Si la herramienta devuelve ERROR, "
+    "corrige según el mensaje."
 )
 
 REGLAS = (
@@ -99,5 +108,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Agente del Lab 10 con el servidor MCP (Lab 11, E4)")
     ap.add_argument("--modelo", choices=["interactivo", "grabado"], default="interactivo")
     ap.add_argument("--etiqueta", default="consulta")
+    ap.add_argument("--provocar-error", action="store_true", help="agrega la nota que provoca un error (E4)")
     a = ap.parse_args()
-    ejecutar(a.modelo, a.etiqueta)
+    ejecutar(a.modelo, a.etiqueta, CONSULTA + (PRUEBA_DE_ERROR if a.provocar_error else ""))

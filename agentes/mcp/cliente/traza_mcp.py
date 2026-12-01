@@ -98,15 +98,34 @@ def aprobaciones(carpeta: pathlib.Path) -> list[tuple[str, str]]:
     return [(accion.get(e["paso"], "?"), e["respuesta"]) for e in eventos if e.get("tipo") == "aprobacion"]
 
 
-def diagrama(llamadas, notificaciones, humanas=()) -> str:
+SUSCRIPCION = "subscriptions/listen"   # 2026-07-28: queda abierta toda la sesión; su respuesta llega al cerrar
+
+
+def cliente(eventos) -> str:
+    """Nombre del host según el clientInfo que viaja en _meta (o en initialize, con el ciclo antiguo)."""
+    for e in eventos:
+        p = e.get("mensaje", {}).get("params", {})
+        info = p.get("_meta", {}).get("io.modelcontextprotocol/clientInfo") or p.get("clientInfo")
+        if info:
+            return f"{info.get('title') or info.get('name')} {info.get('version', '')}".strip()
+    return "host"
+
+
+def diagrama(llamadas, notificaciones, humanas=(), host="Agente del Lab 10") -> str:
     humanas = list(humanas)
-    lineas = ["sequenceDiagram", "    autonumber", "    actor U as Humano",
-              "    participant H as Agente del Lab 10 (host + cliente MCP)",
+    lineas = ["sequenceDiagram", "    autonumber"] + (["    actor U as Humano"] if humanas else []) + [
+              f"    participant H as {host} (host + cliente MCP)",
               "    participant S as Servidor sismoreporta (stdio)"]
     for c in sorted(llamadas + [{"notif": n} for n in notificaciones],
                     key=lambda c: c["peticion"]["t"] if "peticion" in c else c["notif"]["t"]):
         if "notif" in c:
-            lineas.append(f"    H-)S: {c['notif']['mensaje']['method']}")
+            n = c["notif"]
+            flecha = "H-)S" if n["sentido"] == "host->servidor" else "S-)H"
+            lineas.append(f"    {flecha}: {n['mensaje']['method']}")
+            continue
+        if c["metodo"] == SUSCRIPCION:
+            lineas.append(f"    H->>S: {SUSCRIPCION} (cambios de herramientas, prompts y recursos)")
+            lineas.append("    Note over H,S: la suscripción queda abierta hasta cerrar la sesión")
             continue
         nombre = c["peticion"]["mensaje"].get("params", {}).get("name")
         while humanas and c["metodo"] == "tools/call":
@@ -123,7 +142,7 @@ def diagrama(llamadas, notificaciones, humanas=()) -> str:
         texto, error = detalle_respuesta(c["respuesta"]["mensaje"], c["metodo"])
         lineas.append(f"    S-->>H: {texto} ({c['ms']} ms)")
         if error:
-            lineas.append("    Note over H,S: error de herramienta: el modelo lo ve y corrige")
+            lineas.append("    Note over H,S: error de herramienta (isError): llega al modelo como resultado")
     return "\n".join(lineas) + "\n"
 
 
@@ -150,10 +169,11 @@ def costo_catalogo(llamadas) -> dict:
 def metricas(eventos, llamadas) -> dict:
     por_metodo = collections.defaultdict(list)
     for c in llamadas:
-        por_metodo[c["metodo"]].append(c["ms"])
+        if c["metodo"] != SUSCRIPCION:          # su "latencia" es la duración de la sesión
+            por_metodo[c["metodo"]].append(c["ms"])
     errores_herramienta = sum(1 for c in llamadas if c["metodo"] == "tools/call"
                               and c["respuesta"]["mensaje"].get("result", {}).get("isError"))
-    errores_rpc = sum(1 for c in llamadas if "error" in c["respuesta"]["mensaje"])
+    errores_rpc = sum(1 for c in llamadas if "error" in c["respuesta"]["mensaje"] and c["metodo"] != SUSCRIPCION)
     return {
         "mensajes": len(eventos),
         "bytes": sum(e["bytes"] for e in eventos),
@@ -166,12 +186,14 @@ def metricas(eventos, llamadas) -> dict:
                                                           for c in llamadas if c["metodo"] == "tools/call")),
         "errores_de_herramienta": errores_herramienta,
         "errores_json_rpc": errores_rpc,
+        "host": cliente(eventos),
+        "suscripciones": sum(1 for c in llamadas if c["metodo"] == SUSCRIPCION),
         "catalogo": costo_catalogo(llamadas),
     }
 
 
 def tabla(m: dict) -> str:
-    filas = [f"- Mensajes JSON-RPC: **{m['mensajes']}** ({m['bytes']} bytes: {m['bytes_host_a_servidor']} del host "
+    filas = [f"- Host: {m['host']}.", f"- Mensajes JSON-RPC: **{m['mensajes']}** ({m['bytes']} bytes: {m['bytes_host_a_servidor']} del host "
              f"y {m['bytes_servidor_a_host']} del servidor), en {m['duracion_s']} s de conexión.",
              f"- Errores: {m['errores_de_herramienta']} de herramienta (isError) y {m['errores_json_rpc']} de JSON-RPC.",
              "", "| Método | Llamadas | Latencia promedio (ms) | Máxima (ms) |", "|---|---|---|---|"]
@@ -194,7 +216,10 @@ def main(archivo):
     eventos = cargar(archivo)
     llamadas, notificaciones = emparejar(eventos)
     carpeta = archivo.parent
-    (carpeta / "secuencia.mmd").write_text(diagrama(llamadas, notificaciones, aprobaciones(carpeta)), encoding="utf-8")
+    host = cliente(eventos)
+    host = "Agente del Lab 10" if host.startswith("agente-lab10") else host
+    (carpeta / "secuencia.mmd").write_text(diagrama(llamadas, notificaciones, aprobaciones(carpeta), host),
+                                           encoding="utf-8")
     m = metricas(eventos, llamadas)
     (carpeta / "metricas.json").write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
     (carpeta / "metricas.md").write_text(tabla(m), encoding="utf-8")

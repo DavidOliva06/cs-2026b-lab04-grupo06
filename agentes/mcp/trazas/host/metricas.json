@@ -1,0 +1,77 @@
+{
+ "mensajes": 31,
+ "bytes": 27191,
+ "bytes_host_a_servidor": 8951,
+ "bytes_servidor_a_host": 18240,
+ "duracion_s": 417.221,
+ "latencia_ms": {
+  "server/discover": {
+   "llamadas": 2,
+   "promedio": 802.9,
+   "max": 1604.1
+  },
+  "prompts/list": {
+   "llamadas": 1,
+   "promedio": 2.8,
+   "max": 2.8
+  },
+  "resources/list": {
+   "llamadas": 1,
+   "promedio": 2.9,
+   "max": 2.9
+  },
+  "tools/list": {
+   "llamadas": 1,
+   "promedio": 5.5,
+   "max": 5.5
+  },
+  "tools/call": {
+   "llamadas": 8,
+   "promedio": 7.2,
+   "max": 19.0
+  },
+  "prompts/get": {
+   "llamadas": 1,
+   "promedio": 5.4,
+   "max": 5.4
+  }
+ },
+ "herramientas_llamadas": {
+  "prioridades": 1,
+  "reportes_por_zona": 6,
+  "crear_reporte_prueba": 1
+ },
+ "errores_de_herramienta": 1,
+ "errores_json_rpc": 0,
+ "host": "Claude Code 2.1.333",
+ "suscripciones": 1,
+ "catalogo": {
+  "herramientas": 4,
+  "caracteres": 4301,
+  "tokens": 1075,
+  "caracteres_modelo": 2519,
+  "tokens_modelo": 630,
+  "por_herramienta": {
+   "reportes_por_zona": {
+    "caracteres": 969,
+    "tokens_modelo": 164,
+    "descripcion_tokens": 94
+   },
+   "prioridades": {
+    "caracteres": 1461,
+    "tokens_modelo": 170,
+    "descripcion_tokens": 100
+   },
+   "ejecutar_pruebas": {
+    "caracteres": 546,
+    "tokens_modelo": 70,
+    "descripcion_tokens": 35
+   },
+   "crear_reporte_prueba": {
+    "caracteres": 1317,
+    "tokens_modelo": 226,
+    "descripcion_tokens": 106
+   }
+  }
+ }
+}

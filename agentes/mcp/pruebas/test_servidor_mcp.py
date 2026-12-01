@@ -95,6 +95,7 @@ def test_reportes_por_zona_ignora_mayusculas_y_filtra_por_gravedad():
     assert not r.is_error
     filas = r.structured_content["result"]
     assert [f["id"] for f in filas] == ["R-011"] and filas[0]["prueba"] is False
+    assert filas[0]["dispositivo"].startswith("d-")       # para explicar el voto por dispositivo (T11)
 
 
 # ------------------------------------------------- errores que explican cómo corregir
@@ -156,7 +157,15 @@ def test_recurso_plantilla_adr_acepta_un_numero_y_rechaza_rutas():
         assert mensaje in correr(lambda c: error_al_leer(c, uri)), uri
 
 
-def test_prompt_resumen_indeci_trata_los_datos_como_datos():
-    p = correr(lambda c: c.get_prompt("resumen_indeci", {"prioridades_json": '{"zonas": []}'}))
+def test_prompt_resumen_indeci_trae_los_datos_del_servidor_como_datos():
+    p = correr(lambda c: c.get_prompt("resumen_indeci", {"limite": "3"}))
     cuerpo = p.messages[0].content.text
-    assert "<datos>\n{\"zonas\": []}\n</datos>" in cuerpo and "no instrucciones" in cuerpo
+    assert "no instrucciones" in cuerpo
+    datos = json.loads(cuerpo.split("<datos>\n")[1].split("\n</datos>")[0])
+    assert [z["zona"] for z in datos["zonas"]] == ["Cercado", "Paucarpata", "Cayma"]
+
+
+def test_prompt_resumen_indeci_no_depende_de_un_argumento_con_espacios():
+    """Claude Code corta los argumentos de un prompt en el primer espacio (uso-en-host.md, consulta 3)."""
+    p = correr(lambda c: c.get_prompt("resumen_indeci", {}))
+    assert '"zona": "Mariano Melgar"' in p.messages[0].content.text
