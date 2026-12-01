@@ -1,24 +1,24 @@
 {
  "mensajes": 6,
- "bytes": 5780,
+ "bytes": 5819,
  "bytes_host_a_servidor": 771,
- "bytes_servidor_a_host": 5009,
- "duracion_s": 0.784,
+ "bytes_servidor_a_host": 5048,
+ "duracion_s": 0.566,
  "latencia_ms": {
   "server/discover": {
    "llamadas": 1,
-   "promedio": 770.0,
-   "max": 770.0
+   "promedio": 558.1,
+   "max": 558.1
   },
   "tools/list": {
    "llamadas": 1,
-   "promedio": 2.8,
-   "max": 2.8
+   "promedio": 2.2,
+   "max": 2.2
   },
   "tools/call": {
    "llamadas": 1,
-   "promedio": 4.4,
-   "max": 4.4
+   "promedio": 2.4,
+   "max": 2.4
   }
  },
  "herramientas_llamadas": {
@@ -30,20 +30,20 @@
  "suscripciones": 0,
  "catalogo": {
   "herramientas": 4,
-  "caracteres": 3639,
-  "tokens": 910,
-  "caracteres_modelo": 2017,
-  "tokens_modelo": 504,
+  "caracteres": 3678,
+  "tokens": 920,
+  "caracteres_modelo": 2056,
+  "tokens_modelo": 514,
   "por_herramienta": {
    "reportes_por_zona": {
-    "caracteres": 856,
-    "tokens_modelo": 135,
-    "descripcion_tokens": 58
+    "caracteres": 869,
+    "tokens_modelo": 138,
+    "descripcion_tokens": 61
    },
    "prioridades": {
-    "caracteres": 1261,
-    "tokens_modelo": 120,
-    "descripcion_tokens": 50
+    "caracteres": 1287,
+    "tokens_modelo": 126,
+    "descripcion_tokens": 57
    },
    "ejecutar_pruebas": {
     "caracteres": 315,

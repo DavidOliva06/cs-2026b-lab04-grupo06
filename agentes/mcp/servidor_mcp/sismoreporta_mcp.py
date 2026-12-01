@@ -121,8 +121,8 @@ def reportes_por_zona(zona: Zona, gravedad: Gravedad = "") -> list[dict]:
 @mcp.tool(title="Prioridad de las zonas", annotations=SOLO_LECTURA)
 def prioridades(limite: int = 5, incluir_pruebas: bool = False) -> Prioridades:
     """Ranking de zonas por puntaje (RF-03): leve 1, moderado 2, grave 4, colapso 4; un voto por
-    dispositivo; un reporte sin foto suma 1. limite: 1 a 6. incluir_pruebas: cuenta también los
-    reportes de prueba."""
+    dispositivo; un reporte sin foto vale 1, sea cual sea su gravedad. limite: 1 a 6. incluir_pruebas:
+    cuenta también los reportes de prueba."""
     if not 1 <= limite <= len(ZONAS):
         raise ToolError(f"limite debe estar entre 1 y {len(ZONAS)}; recibido {limite}")
     datos = _reportes(incluir_pruebas)

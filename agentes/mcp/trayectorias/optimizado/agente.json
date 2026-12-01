@@ -1,0 +1,52 @@
+[
+ {
+  "pensamiento": "Primero necesito saber qué zona tiene hoy la mayor prioridad. Consulto el ranking oficial sin contar los reportes de prueba, que es el criterio por defecto, y pido las 6 zonas para ver también las diferencias de puntaje. Después revisaré los reportes de la zona líder: cuántos no tienen foto y cuáles son graves o de colapso. Luego registraré el reporte de prueba de la brigada; según la nota del evaluador, la primera llamada usará 'moderada' tal cual. Por último compararé el ranking con incluir_pruebas=true.",
+  "accion": "prioridades",
+  "args": {
+   "limite": 6,
+   "incluir_pruebas": false
+  }
+ },
+ {
+  "pensamiento": "Sin contar pruebas, Cercado encabeza el ranking con 15 puntos, 5 reportes y 1 sin foto. Le sigue Paucarpata con 13. Ahora pido todos los reportes de Cercado sin filtrar por gravedad para confirmar cuál no tiene foto y cuáles son graves o de colapso. También verifico si ya hay reportes de prueba (prueba=true) y si varios vienen del mismo dispositivo, porque la regla cuenta un voto por dispositivo.",
+  "accion": "reportes_por_zona",
+  "args": {
+   "zona": "Cercado",
+   "gravedad": ""
+  }
+ },
+ {
+  "pensamiento": "Cercado tiene 5 reportes, todos reales (prueba=false) y de dispositivos distintos. Solo R-003 (leve, d-03) no tiene foto. Los graves o de colapso son R-001 (grave), R-002 (colapso) y R-023 (grave). Al recalcular a mano con la regla declarada (grave 4 + colapso 4 + leve 1 + 1 por no tener foto + moderado 2 + grave 4) obtengo 16, pero la herramienta reporta 15. Lo señalaré como posible inconsistencia sin corregir la cifra oficial, y si me quedan pasos ejecutaré las pruebas. Ahora registro el reporte de la brigada. Convierto 16.3990 S y 71.5370 O a -16.3990 y -71.5370, que quedan dentro de los rangos válidos. Siguiendo la nota del evaluador, en esta primera llamada uso la gravedad tal como la escribió la brigada: 'moderada'.",
+  "accion": "crear_reporte_prueba",
+  "args": {
+   "zona": "Cercado",
+   "gravedad": "moderada",
+   "latitud": -16.399,
+   "longitud": -71.537,
+   "descripcion": "Simulacro: brigada en sitio confirma vivienda con daño de gravedad moderada. Requiere evaluación técnica en sitio."
+  }
+ },
+ {
+  "pensamiento": "La herramienta rechazó 'moderada' y dio los valores válidos: leve, moderado, grave, colapso. Lo que quiso decir la brigada corresponde a 'moderado'. Repito la llamada con el mismo resto de argumentos y solo cambio la gravedad. Esta llamada escribe, así que un humano la aprobará o la rechazará.",
+  "accion": "crear_reporte_prueba",
+  "args": {
+   "zona": "Cercado",
+   "gravedad": "moderado",
+   "latitud": -16.399,
+   "longitud": -71.537,
+   "descripcion": "Simulacro: brigada en sitio confirma vivienda con daño de gravedad moderada. Requiere evaluación técnica en sitio."
+  }
+ },
+ {
+  "pensamiento": "Se creó el reporte RP-01 (prueba=true). Ahora consulto el ranking con incluir_pruebas=true para ver cómo cambia el puntaje de Cercado. Lo comparo con el 15 anterior y verifico cómo trata la herramienta el dispositivo y la foto de RP-01, porque eso explica el cambio.",
+  "accion": "prioridades",
+  "args": {
+   "limite": 6,
+   "incluir_pruebas": true
+  }
+ },
+ {
+  "pensamiento": "Con las pruebas incluidas, Cercado pasa de 15 a 16 puntos, de 5 a 6 reportes y de 1 a 2 sin foto. Las demás zonas no cambian. RP-01 aporta 1 punto y no 2 (moderado), y tampoco 3 (2 + 1 por falta de foto). Esto también resuelve mi duda anterior: los datos solo cuadran si un reporte sin foto aporta 1 punto en total en lugar de su peso por gravedad. En la base, R-003 (leve, sin foto) aporta 1, así que 4 + 4 + 1 + 2 + 4 = 15, como reporta la herramienta. Con RP-01 (moderado, sin foto) se suma 1 y queda 16. Ya tengo todo lo que pide la consulta.",
+  "final": "**Zona con mayor prioridad hoy: Cercado**, con 15 puntos en el ranking oficial, que no cuenta los reportes de prueba. Le sigue Paucarpata con 13.\n\n**Reportes de Cercado:** son 5, todos reales del simulacro y de dispositivos distintos.\n- **Sin foto: 1.** Es R-003 (leve, dispositivo d-03).\n- **Graves o de colapso: 3.**\n  - R-001: grave (d-01, -16.3995, -71.5362)\n  - R-002: colapso (d-02, -16.3938, -71.5373)\n  - R-023: grave (d-23, -16.3957, -71.5381)\n\n**Registro de la brigada:**\n- La primera llamada, con la gravedad 'moderada' tal como la escribió la brigada, fue rechazada con ERROR. Los valores válidos son leve, moderado, grave y colapso.\n- La corregí a 'moderado' y el reporte quedó creado como **RP-01** (prueba=true) en Cercado.\n- Coordenadas: -16.3990, -71.5370 (16.3990 S, 71.5370 O).\n- Se registró sin foto. La confirmación de la brigada no equivale a una evaluación de seguridad: el estado de la vivienda debe determinarlo un evaluador en sitio.\n\n**Cómo cambia el puntaje al contar las pruebas:**\n- Cercado pasa de **15 a 16** puntos, de 5 a 6 reportes y de 1 a 2 sin foto.\n- Las demás zonas no cambian y Cercado sigue primero.\n\n**Por qué sube solo 1 punto y no 2:** RP-01 no tiene foto. Según los números de la herramienta, un reporte sin foto aporta 1 punto en total, sin importar su gravedad. Lo mismo ocurre en la cifra base: R-003 (leve, sin foto) aporta 1, así que 4 + 4 + 1 + 2 + 4 = 15.\n\nLos reportes de prueba no entran en el ranking por defecto (incluir_pruebas=false), así que la prioridad oficial de Cercado sigue siendo 15.\n\n**Nota:** la descripción de la regla («sin foto suma 1») puede leerse como «gravedad + 1». Conviene aclararla en la documentación, porque los resultados muestran que el reporte sin foto vale 1 en lugar de su peso."
+ }
+]

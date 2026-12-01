@@ -3,9 +3,9 @@ sequenceDiagram
     participant H as mcp 0.1.0 (host + cliente MCP)
     participant S as Servidor sismoreporta (stdio)
     H->>S: initialize
-    S-->>H: OK (707.6 ms)
+    S-->>H: OK (582.8 ms)
     H-)S: notifications/initialized
     H->>S: tools/list
-    S-->>H: 4 herramientas (2.3 ms)
+    S-->>H: 4 herramientas (1.9 ms)
     H->>S: tools/call prioridades(limite=1)
-    S-->>H: structuredContent: Cercado 15 (2.2 ms)
+    S-->>H: structuredContent: Cercado 15 (1.6 ms)
