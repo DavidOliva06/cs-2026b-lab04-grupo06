@@ -67,6 +67,6 @@ npx @modelcontextprotocol/inspector python agentes/mcp/servidor_mcp/sismoreporta
 
 ## Lista del checkpoint
 
-- [x] **Las pruebas pasan sin LLM ni red:** `python -m pytest -q agentes/mcp/pruebas` da 15 passed. El cliente se conecta al servidor en el mismo proceso.
+- [x] **Las pruebas pasan sin LLM ni red:** las 16 pruebas de contrato (`python -m pytest -q agentes/mcp/pruebas/test_servidor_mcp.py`) pasan; el cliente se conecta al servidor en el mismo proceso. Con las del adaptador y del auditor (E4 y E7) son 35.
 - [x] **Cada descripción se entiende sin leer el código** (captura 1).
 - [x] **La escritura está anotada** (captura 1 y `test_minimo_privilegio_una_sola_herramienta_de_escritura`).
