@@ -4,7 +4,7 @@ Funciones puras sobre ReporteClasificado (modulo.priorizacion); los niveles de g
 del componente de IA (solo se importa la constante del puerto, no el clasificador).
 """
 from __future__ import annotations
-
+from collections import Counter
 from modulo.ia.puerto import GRAVEDADES
 from modulo.priorizacion import ReporteClasificado
 
@@ -22,3 +22,12 @@ def reportes_por_gravedad(reportes: list[ReporteClasificado]) -> dict[str, int]:
         else:
             raise ValueError(f"gravedad desconocida: {r.gravedad!r}")
     return conteo
+def zonas_sin_foto(
+    reportes: list[ReporteClasificado], minimo: int = 1
+) -> list[tuple[str, int]]:
+    """Zonas con al menos `minimo` reportes sin foto, ordenadas por cantidad desc y zona asc."""
+    if minimo < 1:
+        raise ValueError(f"minimo debe ser al menos 1: {minimo!r}")
+    conteo = Counter(r.zona for r in reportes if not r.tiene_foto)
+    filtradas = [(zona, cant) for zona, cant in conteo.items() if cant >= minimo]
+    return sorted(filtradas, key=lambda par: (-par[1], par[0]))

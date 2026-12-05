@@ -1,0 +1,43 @@
+{
+ "modulo": "modulo.indicadores",
+ "pruebas": [
+  "tests/test_indicadores.py"
+ ],
+ "compuertas": {
+  "Dependencias aprobadas": {
+   "ok": true,
+   "detalle": "3 importaciones aprobadas",
+   "valor": null
+  },
+  "Pruebas": {
+   "ok": true,
+   "detalle": "9 pasan, 0 fallan",
+   "valor": 9
+  },
+  "Cobertura": {
+   "ok": true,
+   "detalle": "100 % (mínimo 85 %)",
+   "valor": 100.0
+  },
+  "Ruff (estilo y errores)": {
+   "ok": true,
+   "detalle": "0 hallazgo(s)",
+   "valor": 0
+  },
+  "Bandit (seguridad)": {
+   "ok": true,
+   "detalle": "sin hallazgos",
+   "valor": 0
+  },
+  "Radon (complejidad)": {
+   "ok": true,
+   "detalle": "máximo B (CC=6)",
+   "valor": 6
+  },
+  "Secretos en el código": {
+   "ok": true,
+   "detalle": "0 posible(s) secreto(s)",
+   "valor": 0
+  }
+ }
+}
