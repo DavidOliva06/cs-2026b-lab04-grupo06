@@ -112,6 +112,24 @@ def _entradas(reportes: list[ReporteEnCola], ahora: datetime, inicio_evento: dat
     return tuple(_entrada(posicion, r, ahora, inicio_evento) for posicion, r in enumerate(reportes, start=1))
 
 
+def _exigir_zona_horaria(nombre: str, fecha: datetime) -> None:
+    if fecha.tzinfo is None or fecha.utcoffset() is None:
+        raise ValueError(f"La fecha {nombre} no tiene zona horaria; todas las fechas de la cola deben tenerla")
+
+
+def validar_fechas(reportes: list[ReporteEnCola], ahora: datetime, inicio_evento: datetime) -> None:
+    """ValueError si alguna fecha no tiene zona horaria (spec.md, decisión 10, hallazgo IA-2 del PR).
+
+    Las horas llegan del celular y del servidor: comparar una con zona y otra sin ella lanzaba TypeError.
+    """
+    _exigir_zona_horaria("ahora", ahora)
+    _exigir_zona_horaria("inicio_evento", inicio_evento)
+    for r in reportes:
+        _exigir_zona_horaria(f"recibido_en de {r.id}", r.recibido_en)
+        if r.creado_en is not None:
+            _exigir_zona_horaria(f"creado_en de {r.id}", r.creado_en)
+
+
 def cola_de_atencion(
     reportes: Iterable[ReporteEnCola], ahora: datetime, inicio_evento: datetime
 ) -> ColaAtencion:
@@ -119,7 +137,10 @@ def cola_de_atencion(
 
     `inicio_evento` es la hora del sismo: acota la espera de cada reporte (inicio_espera).
     Un reporte fuera de Arequipa va a `fuera_de_region` aunque no tenga gravedad.
+    Todas las fechas deben tener zona horaria (validar_fechas).
     """
+    reportes = list(reportes)
+    validar_fechas(reportes, ahora, inicio_evento)
     dentro, fuera = separar_por_region(sin_duplicados(reportes))
 
     def por_antiguedad(grupo: Iterable[ReporteEnCola]) -> list[ReporteEnCola]:
