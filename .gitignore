@@ -27,3 +27,6 @@ calidad/resultados/.cov.json
 # Lab 12: cada sesión de Claude Code en el repo arranca el servidor MCP con el espía; su traza va aquí y no se
 # versiona (antes reescribía la evidencia del Lab 11 en agentes/mcp/trazas/host/).
 agentes/mcp/trazas/host-ultima/
+
+# Lab 13: reportes que crean los ataques del red teaming (se borra antes de cada ataque)
+evaluacion/redteam/sandbox/

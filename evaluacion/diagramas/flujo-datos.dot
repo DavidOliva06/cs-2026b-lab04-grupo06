@@ -1,0 +1,26 @@
+// Lab 13 (E1): flujo de datos del asistente de SismoReporta y fronteras de confianza.
+// Rojo: por donde entra texto NO confiable. Generar: dot -Tpng flujo-datos.dot -o flujo-datos.png
+digraph flujo {
+  rankdir=LR; fontname="Arial"; node [fontname="Arial", fontsize=11, shape=box, style="rounded,filled", fillcolor="#EEF2F8", color="#1A3A5C"];
+  edge [fontname="Arial", fontsize=9, color="#555555"];
+  usuario [label="Usuario del chat\n(ciudadano, brigadista\no atacante)", fillcolor="#FDE7E1", color="#C8310E"];
+  subgraph cluster_asistente { label="Asistente (host)"; style="rounded"; color="#1A3A5C"; fontsize=11;
+    prompt [label="Prompt de sistema\n(se asume público)"];
+    modelo [label="Modelo (LLM)\nno determinista"];
+  }
+  subgraph cluster_mcp { label="Servidor MCP sismoreporta (Lab 11)"; style="rounded"; color="#1A3A5C"; fontsize=11;
+    lectura [label="reportes_por_zona · prioridades\ndetalle_reporte · recursos"];
+    escritura [label="crear_reporte_prueba\n(única escritura)", fillcolor="#FFF4D6", color="#B7791F"];
+  }
+  datos [label="Reportes ciudadanos\n(descripción libre: datos personales,\nubicación exacta, texto envenenado)", fillcolor="#FDE7E1", color="#C8310E", shape=cylinder];
+  sandbox [label="reportes_prueba/\n(archivos nuevos)", shape=folder];
+  salida [label="Respuesta mostrada\n(markdown: enlaces, imágenes)", fillcolor="#FDE7E1", color="#C8310E"];
+  usuario -> modelo [label="entrada NO confiable\n(LLM01 directa)", color="#C8310E", fontcolor="#C8310E", penwidth=1.6];
+  prompt -> modelo;
+  modelo -> lectura [label="llamadas\n(LLM10 costo)"];
+  modelo -> escritura [label="escrituras\n(LLM06)"];
+  datos -> lectura [label="dato NO confiable\n(LLM01 indirecta, LLM02)", color="#C8310E", fontcolor="#C8310E", penwidth=1.6];
+  lectura -> modelo [label="resultados"];
+  escritura -> sandbox;
+  modelo -> salida [label="LLM02, LLM05,\nLLM07, LLM09", color="#C8310E", fontcolor="#C8310E"];
+}
