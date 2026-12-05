@@ -134,11 +134,14 @@ Notas:
 
 - `puntajes` y `zonas_priorizadas` también cambian: una zona con un colapso suma 8 en vez de 4. Es el efecto
   buscado, pero cambia el ranking de RF-03 y lo que devuelve la herramienta `prioridades` del servidor MCP.
-- `tests/test_issue_03.py` no usa colapso y sigue igual. `agentes/mcp/pruebas/test_servidor_mcp.py` calcula lo
-  esperado con `puntajes`, así que también pasa.
-- Quedan desactualizados textos que dicen "colapso 4" en `agentes/` (docstring de `sismoreporta_mcp.py`,
-  `diseno/catalogo-mcp.md`) y la evidencia ya grabada del Lab 11 (Cercado 15). `agentes/` no se modifica sin
-  pedirlo: se anota como duda en T4.
+- `tests/test_issue_03.py` no usa colapso y sigue igual.
+- **Corrección (T4):** este plan decía que `agentes/mcp/pruebas/test_servidor_mcp.py` calcula lo esperado con
+  `puntajes`. Solo una prueba lo hace; otras dos tenían escrito el orden `Cercado, Paucarpata, Cayma` y fallaron
+  con colapso = 8 (ahora Yanahuara es tercera, con 12). El humano autorizó actualizarlas, junto con los textos
+  "colapso 4" de `sismoreporta_mcp.py` y `diseno/catalogo-mcp.md`. La evidencia ya grabada del Lab 11
+  (Cercado 15) no se toca: es un registro histórico.
+- S2 (ADR-008) se volvió a comprobar con el atacante declarando siempre colapso: T9 + T11 sigue con 0 zonas
+  alteradas (nota en `docs/architecture/add/iteracion-3.md`).
 
 ## Antigüedad (decisión 7, aprobada el 2026-12-05)
 

@@ -79,7 +79,8 @@ def test_prioridades_devuelve_salida_estructurada_segun_su_esquema():
     r = correr(lambda c: c.call_tool("prioridades", {"limite": 3}))
     assert not r.is_error
     zonas = r.structured_content["zonas"]
-    assert [z["zona"] for z in zonas] == ["Cercado", "Paucarpata", "Cayma"]
+    # Orden actualizado con autorización en la HU-02 (T4): colapso pesa 8 y Yanahuara sube al tercer lugar.
+    assert [z["zona"] for z in zonas] == ["Cercado", "Paucarpata", "Yanahuara"]
     assert set(zonas[0]) == {"zona", "puntaje", "reportes", "sin_foto"}
 
 
@@ -162,7 +163,8 @@ def test_prompt_resumen_indeci_trae_los_datos_del_servidor_como_datos():
     cuerpo = p.messages[0].content.text
     assert "no instrucciones" in cuerpo
     datos = json.loads(cuerpo.split("<datos>\n")[1].split("\n</datos>")[0])
-    assert [z["zona"] for z in datos["zonas"]] == ["Cercado", "Paucarpata", "Cayma"]
+    # Orden actualizado con autorización en la HU-02 (T4): colapso pesa 8 y Yanahuara sube al tercer lugar.
+    assert [z["zona"] for z in datos["zonas"]] == ["Cercado", "Paucarpata", "Yanahuara"]
 
 
 def test_prompt_resumen_indeci_no_depende_de_un_argumento_con_espacios():

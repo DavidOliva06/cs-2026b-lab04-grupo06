@@ -40,7 +40,7 @@ Son el texto que leerá el modelo. Cada una dice qué hace la herramienta, el fo
 - Devuelve como máximo 20 reportes con id, gravedad, si tiene foto, ubicación y fecha. Los reportes de prueba vienen marcados con `"prueba": true`.
 
 **`prioridades(limite=5, incluir_pruebas=False)`**
-- Ordena las zonas de mayor a menor puntaje con la regla de RF-03: la suma de pesos por gravedad (leve 1, moderado 2, grave 4, colapso 4), con un voto por dispositivo y zona (T11), y un reporte sin foto aporta solo 1.
+- Ordena las zonas de mayor a menor puntaje con la regla de RF-03: la suma de pesos por gravedad (leve 1, moderado 2, grave 4, colapso 8; colapso pasó de 4 a 8 en la HU-02, el 2026-12-05), con un voto por dispositivo y zona (T11), y un reporte sin foto aporta solo 1.
 - `limite`: entre 1 y 6.
 - `incluir_pruebas`: también cuenta los reportes de prueba creados con `crear_reporte_prueba`.
 - Devuelve una lista de `{zona, puntaje, reportes, sin_foto}` y la regla aplicada.

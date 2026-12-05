@@ -136,12 +136,14 @@ flowchart LR
 | Zonas | 1 874, con reportes por zona lognormales (σ = 1); cada dispositivo reporta en su zona | Iteración 2 |
 | CGNAT | Los dispositivos comparten 200 IP públicas con distribución de Zipf (exponente 1) | Supuesto |
 | Ataque | 1 000 reportes de gravedad alta entre los segundos 120 y 420, desde un dispositivo, a las 5 zonas con menos reportes; la IP del atacante sale del mismo grupo de IP | S2 |
-| Puntaje de una zona | Suma de pesos por gravedad (1, 2 y 4); con T11, un voto por dispositivo y zona | Supuesto |
+| Puntaje de una zona | Suma de pesos por gravedad (1, 2 y 4); con T11, un voto por dispositivo y zona. En el dominio, colapso pesa 8 desde la HU-02 (ver la nota debajo) | Supuesto |
 | Prioridad | Las 20 zonas con mayor puntaje | Supuesto |
 | Límite de T9 y T10 | 10 reportes en una ventana deslizante de 10 min | S2 |
 | Réplicas | 10 (semillas 1 a 10); se informa la peor | — |
 
 **Fuera del modelo:** el contenido de los reportes (texto o foto falsos), la verificación del brigadista y los ataques contra la red o el servidor.
+
+**Nota (2026-12-05, HU-02):** `modulo.priorizacion.PESOS` pasó a leve 1, moderado 2, grave 4 y **colapso 8**, para que en la cola del coordinador un colapso vaya siempre antes que un grave ([specs/hu-02/plan.md](../../../specs/hu-02/plan.md), decisión 2). La simulación conserva sus tres niveles (1, 2 y 4), así que las tablas de abajo siguen describiendo lo que mide. Como el cambio duplica lo que un solo dispositivo puede aportar a una zona, se volvió a correr la simulación en memoria, sin modificar el archivo, con el peor caso: todos los reportes del atacante declaran colapso (8) y ningún reporte legítimo lo hace. Con T9 + T11 siguen alteradas 0 zonas en los supuestos base y en todas las variantes, salvo Sybil, que ya fallaba (RI-10).
 
 ### Resultados con los supuestos base (peor de 10 réplicas)
 

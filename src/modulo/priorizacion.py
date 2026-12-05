@@ -1,7 +1,8 @@
 """Priorización de zonas (RF-03): ordena las zonas según la gravedad de sus reportes.
 
 Supuestos de docs/architecture/add/iteracion-3.md:
-- puntaje de una zona = suma de pesos por gravedad (1, 2 y 4);
+- puntaje de una zona = suma de pesos por gravedad (1, 2, 4 y 8); colapso pesa 8 desde la HU-02 (2026-12-05)
+  para que un colapso vaya siempre antes que un grave (specs/hu-02/plan.md, decisión 2);
 - táctica T11: un voto por dispositivo y zona (cuenta la mayor gravedad que reportó cada uno).
 Los niveles de gravedad son los del componente de IA del Lab 07 (GRAVEDADES).
 """
@@ -9,7 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-PESOS = {"leve": 1, "moderado": 2, "grave": 4, "colapso": 4}
+PESOS = {"leve": 1, "moderado": 2, "grave": 4, "colapso": 8}
 PESO_MAXIMO = max(PESOS.values())
 PESO_MINIMO = min(PESOS.values())
 

@@ -1,7 +1,8 @@
 {
  "modulo": "modulo.priorizacion",
  "pruebas": [
-  "tests/test_issue_03.py"
+  "tests/test_issue_03.py",
+  "tests/test_hu_02.py"
  ],
  "compuertas": {
   "Dependencias aprobadas": {
@@ -10,9 +11,9 @@
    "valor": null
   },
   "Pruebas": {
-   "ok": true,
-   "detalle": "3 pasan, 0 fallan",
-   "valor": 3
+   "ok": false,
+   "detalle": "16 pasan, 6 fallan",
+   "valor": 16
   },
   "Cobertura": {
    "ok": true,
