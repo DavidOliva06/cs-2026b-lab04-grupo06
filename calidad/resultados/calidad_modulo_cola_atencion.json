@@ -11,8 +11,8 @@
   },
   "Pruebas": {
    "ok": false,
-   "detalle": "9 pasan, 10 fallan",
-   "valor": 9
+   "detalle": "11 pasan, 8 fallan",
+   "valor": 11
   },
   "Cobertura": {
    "ok": true,

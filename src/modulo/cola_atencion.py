@@ -48,13 +48,24 @@ def requiere_revision(reporte: ReporteEnCola) -> bool:
     return reporte.clasificado.gravedad is None
 
 
-def clave_de_orden(reporte: ReporteEnCola) -> tuple[int, datetime, str]:
-    """(-peso, recibido_en, id): más grave primero, luego más antiguo, luego id."""
-    return (-peso(reporte.clasificado), reporte.recibido_en, reporte.id)
+def inicio_espera(reporte: ReporteEnCola, inicio_evento: datetime) -> datetime:
+    """min(max(creado_en, inicio_evento), recibido_en); recibido_en si creado_en es None.
+
+    creado_en viene del reloj del celular y el cliente lo controla: se acota para que nunca sea anterior
+    al sismo ni posterior a la recepción en el servidor (decisión 7 de specs/hu-02/plan.md).
+    """
+    if reporte.creado_en is None:
+        return reporte.recibido_en
+    return min(max(reporte.creado_en, inicio_evento), reporte.recibido_en)
 
 
-def _entrada(posicion: int, reporte: ReporteEnCola, ahora: datetime) -> EntradaCola:
-    espera = int((ahora - reporte.recibido_en).total_seconds() // 60)
+def clave_de_orden(reporte: ReporteEnCola, inicio_evento: datetime) -> tuple[int, datetime, str]:
+    """(-peso, inicio_espera, id): más grave primero, luego más antiguo, luego id."""
+    return (-peso(reporte.clasificado), inicio_espera(reporte, inicio_evento), reporte.id)
+
+
+def _entrada(posicion: int, reporte: ReporteEnCola, ahora: datetime, inicio_evento: datetime) -> EntradaCola:
+    espera = int((ahora - inicio_espera(reporte, inicio_evento)).total_seconds() // 60)
     return EntradaCola(
         posicion=posicion,
         id=reporte.id,
@@ -66,8 +77,8 @@ def _entrada(posicion: int, reporte: ReporteEnCola, ahora: datetime) -> EntradaC
     )
 
 
-def _entradas(reportes: list[ReporteEnCola], ahora: datetime) -> tuple[EntradaCola, ...]:
-    return tuple(_entrada(posicion, r, ahora) for posicion, r in enumerate(reportes, start=1))
+def _entradas(reportes: list[ReporteEnCola], ahora: datetime, inicio_evento: datetime) -> tuple[EntradaCola, ...]:
+    return tuple(_entrada(posicion, r, ahora, inicio_evento) for posicion, r in enumerate(reportes, start=1))
 
 
 def cola_de_atencion(
@@ -75,13 +86,17 @@ def cola_de_atencion(
 ) -> ColaAtencion:
     """Cola del coordinador: "por revisar" (sin gravedad) y la cola jerárquica.
 
-    `inicio_evento` (hora del sismo) acota la espera desde T3; todavía no se usa.
+    `inicio_evento` es la hora del sismo: acota la espera de cada reporte (inicio_espera).
     """
     pendientes = list(reportes)
-    por_revisar = sorted((r for r in pendientes if requiere_revision(r)), key=lambda r: (r.recibido_en, r.id))
-    en_cola = sorted((r for r in pendientes if not requiere_revision(r)), key=clave_de_orden)
+    por_revisar = sorted(
+        (r for r in pendientes if requiere_revision(r)), key=lambda r: (inicio_espera(r, inicio_evento), r.id)
+    )
+    en_cola = sorted(
+        (r for r in pendientes if not requiere_revision(r)), key=lambda r: clave_de_orden(r, inicio_evento)
+    )
     return ColaAtencion(
-        por_revisar=_entradas(por_revisar, ahora),
-        cola=_entradas(en_cola, ahora),
+        por_revisar=_entradas(por_revisar, ahora, inicio_evento),
+        cola=_entradas(en_cola, ahora, inicio_evento),
         fuera_de_region=(),
     )
