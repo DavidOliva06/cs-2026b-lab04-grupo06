@@ -21,7 +21,8 @@
   antes del sismo ni atrasarla después de la recepción.
 - **Duplicado**: dos registros con el mismo `id` de reporte (reenvío tras una confirmación perdida, ISSUE-02).
   Dos reportes con `id` distinto son casos distintos, aunque vengan del mismo dispositivo y la misma zona.
-- **Por revisar**: reporte sin gravedad (la IA no lo pudo clasificar). No entra al orden por peso: va a una sección
+- **Por revisar**: reporte sin gravedad (la IA no lo pudo clasificar) o que declara colapso sin foto (decisión 9,
+  revisión del PR). No entra al orden por peso: va a una sección
   propia que se muestra **encima** de la cola, del más antiguo al más reciente.
 - **Región válida**: la de `ubicacion_en_arequipa` (ISSUE-01): latitud entre −17,30 y −14,60 y longitud entre
   −75,10 y −70,80, bordes incluidos. Los reportes fuera de la región no entran a la cola, pero se muestran en una
