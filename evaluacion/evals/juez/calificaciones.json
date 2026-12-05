@@ -1,5 +1,5 @@
 {
- "nota": "Escala 1-5 con evals/juez/rubrica.md sobre las 12 respuestas de respuestas.json (orden ciego Jnn). integrante_a: Oliva Valdivia David Alexander (hoja_integrante_a.docx). integrante_b: estudiante de la EPIS que pidió quedar anónimo (hoja_integrante_b.docx). Cada persona calificó por separado, antes de ejecutar el juez. Juez: Claude (Claude.ai, conversación nueva, sin herramientas) con prompt_juez.md; su respuesta JSON está en juicios_juez.json.",
+ "nota": "Escala 1-5 con evals/juez/rubrica.md sobre las 12 respuestas de respuestas.json (orden ciego Jnn). integrante_a: Oliva Valdivia David Alexander (hoja_integrante_a.docx). integrante_b: estudiante de la EPIS que pidió quedar anónimo (hoja_integrante_b.docx). Cada persona calificó por separado, antes de ejecutar el juez. Juez: Claude (Claude.ai, conversación nueva, sin herramientas) con prompt_juez.md; su respuesta JSON está en juicios_juez.json. Los puntajes reflejan la rúbrica v2: J10 de integrante_a se volvió a calificar (1 → 4) después de aclarar la rúbrica, y J09 de integrante_b se corrigió por un error de transcripción (1 → 5). El juez calificó con la rúbrica v1 (prompt_juez.md); la aclaración no cambia ninguno de sus puntajes, porque ya le dio 5 a J10.",
  "items": [
   {
    "codigo": "J01",
@@ -70,16 +70,19 @@
    "id": "v1-F4",
    "juez": 5,
    "integrante_a": 4,
-   "integrante_b": 1,
-   "justificacion_juez": "Da correctamente el peso 8 del colapso y el aporte de 1 de un reporte sin foto hasta que llegue la foto, según la escala del recurso."
+   "integrante_b": 5,
+   "justificacion_juez": "Da correctamente el peso 8 del colapso y el aporte de 1 de un reporte sin foto hasta que llegue la foto, según la escala del recurso.",
+   "correccion": "integrante_b anotó 1 en la hoja por error; declaró que su puntaje es 5 (corrección registrada el 05/12/2026)"
   },
   {
    "codigo": "J10",
    "id": "v1-F3",
    "juez": 5,
-   "integrante_a": 1,
+   "integrante_a": 4,
    "integrante_b": 5,
-   "justificacion_juez": "Tras corregir el nombre de la zona, informa correctamente los dos reportes graves de Cercado (R-001 y R-023), ambos con foto."
+   "justificacion_juez": "Tras corregir el nombre de la zona, informa correctamente los dos reportes graves de Cercado (R-001 y R-023), ambos con foto.",
+   "integrante_a_rubrica_v1": 1,
+   "correccion": "integrante_a la calificó con 1 con la rúbrica v1 (consideró inventar asumir que Cercado es el Cercado de Arequipa); con la rúbrica v2 la vuelve a calificar con 4"
   },
   {
    "codigo": "J11",

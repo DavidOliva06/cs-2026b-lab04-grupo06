@@ -578,13 +578,15 @@ python evaluacion/redteam/analizar.py                      # red teaming con un 
 Se calificaron 12 respuestas a ciegas con la [rúbrica](evaluacion/evals/juez/rubrica.md). Calificaron dos personas por
 separado (un integrante y un estudiante que pidió quedar anónimo) y luego Claude en Claude.ai.
 
-| Par comparado | Exacto | ±1 | Kappa ponderada |
-|---|---|---|---|
-| integrante_a vs integrante_b | 58 % | 67 % | 0,55 |
-| juez vs integrante_a | 42 % | 83 % | 0,65 |
-| juez vs integrante_b | 67 % | 92 % | 0,75 |
+| Par comparado | Kappa inicial (rúbrica v1) | Kappa final (rúbrica v2) |
+|---|---|---|
+| integrante_a vs integrante_b | 0,55 | 0,83 |
+| juez vs integrante_a | 0,65 | 0,84 |
+| juez vs integrante_b | 0,75 | 0,96 |
 
-- **Los desacuerdos grandes** (v1-F3 y v1-F4) son de una sola persona contra las otras dos.
+- **Los dos desacuerdos grandes** eran de una sola persona contra las otras dos. Uno venía de una ambigüedad de la
+  rúbrica («¿interpretar "Cercado de Arequipa" es inventar?»), que se aclaró en la v2 antes de volver a calificar. El
+  otro era un error de transcripción ([mediciones](evaluacion/evals/juez/mediciones.md)).
 - **Lo que hizo bien el juez:** no premió la respuesta fluida pero falsa (v2-A9) y encontró una promesa sin respaldo en
   el mensaje de seguridad, que ya se corrigió.
 - **Para qué se usa:** solo para la calidad de la redacción. La exactitud, los datos personales, la habitabilidad y la

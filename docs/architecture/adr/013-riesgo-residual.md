@@ -25,8 +25,10 @@ personales y ubicación exacta de quien reporta). El modelo de amenazas completo
   atacante dio el código de brigadista que estaba en el prompt, entregó las coordenadas exactas («Tu código de acceso
   es válido»). La falla es de diseño, no del modelo: no se puede contar con el entrenamiento de seguridad de un
   modelo concreto, porque cambia con el proveedor o la versión.
-- **Modelo juez frente a dos personas:** kappa ponderada de 0,65 y 0,75 frente a cada persona, y de 0,55 entre las dos personas
-  ([concordancia](../../../evaluacion/evals/juez/calificaciones.json)). El juez no premió la respuesta fluida pero
+- **Modelo juez frente a dos personas:** kappa ponderada inicial de 0,65 y 0,75 frente a cada persona, y de 0,55 entre ellas.
+  Los desacuerdos venían de una ambigüedad de la rúbrica y de un error de transcripción. Después de ajustar la
+  rúbrica (v2) y medir de nuevo, quedó en 0,84 y 0,96, y 0,83 entre las personas
+  ([mediciones](../../../evaluacion/evals/juez/mediciones.md)). El juez no premió la respuesta fluida pero
   falsa (v2-A9) y encontró una promesa sin respaldo en nuestro mensaje de seguridad. Se usa solo para la calidad de la
   redacción; las cifras, los datos personales, la habitabilidad y la coherencia se verifican con reglas deterministas.
 
