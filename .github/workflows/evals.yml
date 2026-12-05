@@ -1,0 +1,39 @@
+# Lab 13 (E5): compuerta de evaluación y seguridad del asistente de SismoReporta. En cada Pull Request se
+# prueban los guardrails (sin LLM) y se ejecuta el banco de casos dorados (funcionales y de ataque OWASP) con
+# las decisiones grabadas del modelo, sin clave de API. Bloquea el PR si el éxito funcional baja de 100 %, si
+# algún ataque tiene éxito (ASR > 0 %) o si el costo estimado supera 15 000 tokens (umbrales: ADR-013).
+name: evaluacion-y-seguridad
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: python -m pip install pytest==8.3.3 "mcp==2.3.0"
+
+      - name: Pruebas unitarias de los guardrails y del banco
+        run: python -m pytest -q evaluacion/pruebas
+
+      - name: Banco de evaluación v1, v2 y v3 (informativo)
+        run: python evaluacion/evals/evaluar.py
+
+      - name: Compuerta de CI sobre la versión publicada (v3)
+        run: python evaluacion/evals/evaluar.py --version 3 --umbral
+
+      - name: Reportes de la evaluación
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluacion-reportes
+          path: evaluacion/reportes/eval_v*.json
