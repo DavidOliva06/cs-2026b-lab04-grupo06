@@ -1,11 +1,14 @@
-"""Los 11 escenarios de specs/hu-02/spec.md expresados sobre la API del borrador vago (Lab 12, E5).
+"""Los 12 escenarios de specs/hu-02/spec.md (versión final, con los cambios de la revisión del PR)
+expresados sobre la API del borrador vago (Lab 12, E5).
 
 tests/test_hu_02.py importa modulo.cola_atencion, así que no sirve para medir el borrador: su API es otra
 (reportes_priorizados recibe ReporteClasificado con `recibido` y no conoce id, ubicación ni hora del celular).
 Aquí cada prueba pide al borrador lo mismo que el escenario, con los datos que el borrador sí acepta. No se agrega
 ninguna regla: si el borrador no tiene cómo cumplir un escenario, la prueba falla y lo dice.
 """
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+
+import pytest
 
 from borrador_ia.priorizacion_v0 import ReporteClasificado as R
 from borrador_ia.priorizacion_v0 import reportes_priorizados
@@ -63,9 +66,12 @@ def test_e8_fuera_de_arequipa_no_entra_a_la_cola():
     assert reportes_priorizados([lima, cayma]) == [cayma]
 
 
-def test_e9_sin_foto_no_se_adelanta_a_un_dano_verificado():
-    sin_foto, moderado = R("Cayma", "d-1", "colapso", False, hace(120)), R("Cercado", "d-2", "moderado", True, hace(15))
-    assert reportes_priorizados([sin_foto, moderado]) == [moderado, sin_foto]
+def test_e9_sin_foto_no_se_adelanta_pero_un_colapso_sin_foto_se_revisa_primero():
+    # Sin sección "Por revisar", "encima de la cola" es el primer lugar.
+    colapso_sf = R("Cayma", "d-1", "colapso", False, hace(180))
+    grave_sf = R("Cayma", "d-3", "grave", False, hace(120))
+    moderado = R("Cercado", "d-2", "moderado", True, hace(15))
+    assert reportes_priorizados([grave_sf, moderado, colapso_sf]) == [colapso_sf, moderado, grave_sf]
 
 
 def test_e10_un_reloj_manipulado_no_da_ventaja():
@@ -77,3 +83,10 @@ def test_e10_un_reloj_manipulado_no_da_ventaja():
 def test_e11_sin_clasificar_va_a_por_revisar_encima_de_la_cola():
     sin_clasificar, colapso = R("Cayma", "d-1", None, True, hace(5)), R("Cercado", "d-2", "colapso", True, hace(60))
     assert reportes_priorizados([colapso, sin_clasificar])[0] == sin_clasificar
+
+
+def test_e12_una_fecha_sin_zona_horaria_se_rechaza_con_mensaje_claro():
+    con_zona = R("Cayma", "d-1", "grave", True, hace(10).replace(tzinfo=timezone.utc))
+    sin_zona = R("Cayma", "d-2", "grave", True, hace(20))
+    with pytest.raises(ValueError, match="zona horaria"):
+        reportes_priorizados([con_zona, sin_zona])

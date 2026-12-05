@@ -40,6 +40,6 @@ for j, d in enumerate(datos):
 ax.set_title("HU-02 · compuertas de calidad: borrador de un prompt vago frente a la versión con spec y TDD",
              fontsize=12, loc="left", color="#222", pad=8)
 fig.text(0.01, 0.012, "Fuente: calidad/verificar.py (8 compuertas; Arquitectura es la compuerta nueva de E5). "
-         "El borrador cumple 6 de los 11 escenarios de spec.md.", fontsize=8, color="#555")
+         "El borrador cumple 5 de los 12 escenarios de spec.md (versión final).", fontsize=8, color="#555")
 plt.tight_layout()
 plt.savefig(RAIZ / "docs" / "lab12" / "figuras" / "compuertas-hu02.png", facecolor="white")
