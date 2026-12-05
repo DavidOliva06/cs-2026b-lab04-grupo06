@@ -5,7 +5,7 @@
 **Contexto:** el asistente leyó `AGENTS.md` (por medio de `CLAUDE.md`) y los comandos del equipo `/nueva-historia` y
 `/implementar-tarea`. **Transcripción completa:** [sesion-claude.txt](sesion-claude.txt), exportada con `/export`.
 
-Fueron 16 mensajes de la persona: 1 de inicio de sesión, 6 para la especificación (E2) y 9 para las tareas (E3).
+Fueron 16 mensajes de la persona: 1 de inicio de sesión (`/login`), 5 para la especificación y la corrección del comando (E2) y 10 para las tareas (E3).
 
 | # | Prompt de la persona (resumen) | Respuesta del asistente (resumen) | Decisión | Motivo |
 |---|---|---|---|---|
