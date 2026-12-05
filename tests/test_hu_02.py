@@ -160,12 +160,16 @@ def test_fuera_de_arequipa_no_entra_a_la_cola_pero_se_muestra_aparte(latitud, lo
 # --- Seguridad -------------------------------------------------------------------
 
 
-def test_reporte_sin_foto_no_se_adelanta_a_un_dano_verificado():
+def test_reporte_sin_foto_no_se_adelanta_pero_un_colapso_sin_foto_se_revisa_primero():
+    # Escenario cambiado en la revisión del PR (IA-3): antes esperaba la cola R-31, R-30.
     resultado = pedir([
         reporte("R-30", "Cayma", "colapso", hora("07:00"), CAYMA, foto=False),
+        reporte("R-32", "Cayma", "grave", hora("08:00"), CAYMA, foto=False),
         reporte("R-31", "Cercado", "moderado", hora("09:45"), CERCADO),
     ])
-    assert ids(resultado.cola) == ["R-31", "R-30"]
+    assert ids(resultado.por_revisar) == ["R-30"]
+    assert (resultado.por_revisar[0].gravedad, resultado.por_revisar[0].peso) == ("colapso", 1)
+    assert ids(resultado.cola) == ["R-31", "R-32"]
     assert resultado.cola[1].peso == 1
 
 

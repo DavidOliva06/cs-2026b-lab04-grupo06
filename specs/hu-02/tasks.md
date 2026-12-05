@@ -61,3 +61,15 @@ Cada tarea termina con: archivos cambiados, por qué, salida de las compuertas y
 - Agregar el contrato `hu02-cola-dominio-puro` de `plan.md` a `.importlinter`.
 - Hecho cuando `lint-imports` muestra todos los contratos KEPT (incluido el nuevo) y `python -m pytest -q` sigue verde.
 - Commit: `T8: contrato de import-linter para la cola de atención (ADR-001, ADR-005)`.
+
+## Correcciones de la revisión del PR (E4, docs/lab12/revision-pr.md)
+
+Hechas por el asistente de la revisión (Claude, sesión de revisión) con la decisión de la persona revisora.
+
+## T9: Un colapso sin foto va a "Por revisar" (IA-3)
+- Cambiar el escenario de seguridad "sin foto" de `spec.md` y su prueba (rojo); después, `requiere_revision`.
+- Commits: `T9: un colapso sin foto se revisa primero (spec y prueba, rojo)` y `T9: requiere_revision incluye el colapso sin foto`.
+
+## T10: Fechas sin zona horaria se rechazan (IA-2)
+- Escenario y prueba nuevos (rojo); después, la validación en `cola_de_atencion`.
+- Commits: `T10: fechas sin zona horaria (spec y prueba, rojo)` y `T10: cola_de_atencion rechaza fechas sin zona horaria`.

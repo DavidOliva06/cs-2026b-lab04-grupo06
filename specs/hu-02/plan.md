@@ -12,6 +12,8 @@
 | 6 | Los reportes fuera de Arequipa se muestran aparte. | `ColaAtencion.fuera_de_region`. |
 | 7 | La espera cuenta desde `creado_en` (celular) acotada a [`inicio_evento`, `recibido_en`]. | `inicio_espera`, parámetro `inicio_evento`. Ver "Antigüedad". |
 | 8 | Atendidos, verificados y rechazados: fuera de alcance. | Quien llama pasa solo pendientes. |
+| 9 | (Revisión del PR, IA-3) Un reporte **sin foto que declara colapso** va a "Por revisar" con peso 1; los demás sin foto siguen en la cola con peso 1 (RI-02). | `requiere_revision`. T9. |
+| 10 | (Revisión del PR, IA-2) Todas las fechas (`ahora`, `inicio_evento`, `recibido_en`, `creado_en`) deben tener zona horaria; si no, `ValueError` con el campo y el id. | Validación al inicio de `cola_de_atencion`. T10. |
 
 ## Qué se crea y qué se cambia
 

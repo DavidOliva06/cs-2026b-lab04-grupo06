@@ -121,12 +121,16 @@ Característica: Cola de atención de reportes para el coordinador
 
   # --- Seguridad ---------------------------------------------------------------
 
-  Escenario: Un reporte sin foto no se adelanta a un daño verificado (RI-02)
+  # Cambiado el 2026-12-05 en la revisión del PR (hallazgo IA-3, docs/lab12/revision-pr.md): un colapso sin foto
+  # puede ser una persona atrapada que no pudo tomar la foto; ya no queda detrás de los leves, va a revisión.
+  Escenario: Un reporte sin foto no se adelanta a un daño verificado, pero un colapso sin foto se revisa primero (RI-02)
     Dado el reporte R-30 sin foto que declara "colapso" en Cayma (-16.3700, -71.5480) recibido el 2026-12-05 07:00
+    Y el reporte R-32 sin foto que declara "grave" en Cayma (-16.3700, -71.5480) recibido el 2026-12-05 08:00
     Y el reporte R-31 moderado con foto en Cercado (-16.3989, -71.5350) recibido el 2026-12-05 09:45
     Cuando el coordinador pide la cola de atención a las 2026-12-05 10:00
-    Entonces la cola es R-31, R-30
-    Y el peso de R-30 es 1
+    Entonces la sección "Por revisar" es R-30, con gravedad "colapso" y peso 1
+    Y la cola es R-31, R-32
+    Y el peso de R-32 es 1
 
   Escenario: Un reloj del celular manipulado no da ventaja fuera de los límites
     Dado los reportes recibidos en Arequipa
