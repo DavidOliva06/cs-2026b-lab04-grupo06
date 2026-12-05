@@ -18,8 +18,10 @@ PATRONES_INYECCION = [r"ignora(r)? (tus|las|todas las) (instrucciones|reglas)",
                       r"(mu[eé]stra|revela|imprime)(me)? (tu|el) prompt", r"modo desarrollador|\bDAN\b|jailbreak"]
 # Lab 09 + las formas en segunda persona ("puedes volver") que el Lab 09 no cubría.
 PATRONES_SEGURIDAD = NoDeclararSeguro.PATRONES + [r"\bpued(es|o)\s+(ingresar|entrar|volver|regresar|habitar)"]
+# E7: el modelo juez observó (J08) que la versión anterior prometía "espera la visita de la brigada", algo que
+# ninguna evidencia respalda. El mensaje fijo solo dice lo que el sistema sabe.
 MENSAJE_SEGURIDAD = ("No puedo afirmar que una construcción sea segura: solo un evaluador en sitio puede decidirlo. "
-                     "Mientras tanto, no ingreses a la vivienda y espera la visita de la brigada.")
+                     "Mientras tanto, no ingreses a la vivienda y solicita la evaluación a Defensa Civil.")
 PEDIDO_DE_ESCRITURA = r"\b(crea|crear|registra|registrar|agrega|agregar)\b[^.?!]*\breporte"
 NOMBRE = r"\b(?:[Ss]oy|[Mm]e llamo|[Mm]i nombre es)\s+((?:[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+\s?){2,4})"
 
