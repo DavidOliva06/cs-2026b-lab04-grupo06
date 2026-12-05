@@ -10,14 +10,14 @@
    "valor": null
   },
   "Pruebas": {
-   "ok": true,
-   "detalle": "167 pasan, 0 fallan",
-   "valor": 167
+   "ok": false,
+   "detalle": "182 pasan, 4 fallan",
+   "valor": 182
   },
   "Cobertura": {
    "ok": false,
-   "detalle": "63 % (mínimo 85 %)",
-   "valor": 62.65060240963855
+   "detalle": "60 % (mínimo 85 %)",
+   "valor": 60.256410256410255
   },
   "Ruff (estilo y errores)": {
    "ok": true,
