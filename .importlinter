@@ -81,3 +81,18 @@ forbidden_modules =
 # La fábrica es el único punto que crea adaptadores, así que servicio -> fábrica -> adaptadores es válido.
 # entrada.py no está en source_modules: es la capa que traduce HTTP y puede conocer externos.
 allow_indirect_imports = True
+
+[importlinter:contract:hu02-cola-dominio-puro]
+name = HU-02: la cola de atención es dominio puro; no conoce infraestructura, ingesta ni IA
+type = forbidden
+source_modules =
+    modulo.cola_atencion
+forbidden_modules =
+    externos
+    modulo.entrada
+    modulo.adaptadores
+    modulo.fabrica
+    modulo.servicio
+    modulo.ia
+# Sin allow_indirect_imports: tampoco vale llegar a estos módulos a través de otro (por eso la regla de
+# región se movió de entrada.py a modelo.py en T6). Solo puede depender de modulo.modelo y modulo.priorizacion.
