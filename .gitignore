@@ -22,3 +22,4 @@ agentes/mcp/datos/reportes_prueba/
 
 # Lab 12: resultados intermedios de las compuertas (los finales se copian a docs/lab12/)
 calidad/resultados/.cov.json
+.coverage
