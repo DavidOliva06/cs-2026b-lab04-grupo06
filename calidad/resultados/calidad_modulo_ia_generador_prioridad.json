@@ -1,0 +1,43 @@
+{
+ "modulo": "modulo.ia.generador_prioridad",
+ "pruebas": [
+  "tests"
+ ],
+ "compuertas": {
+  "Dependencias aprobadas": {
+   "ok": true,
+   "detalle": "6 importaciones aprobadas",
+   "valor": null
+  },
+  "Pruebas": {
+   "ok": true,
+   "detalle": "167 pasan, 0 fallan",
+   "valor": 167
+  },
+  "Cobertura": {
+   "ok": true,
+   "detalle": "100 % (mínimo 85 %)",
+   "valor": 100.0
+  },
+  "Ruff (estilo y errores)": {
+   "ok": true,
+   "detalle": "0 hallazgo(s)",
+   "valor": 0
+  },
+  "Bandit (seguridad)": {
+   "ok": true,
+   "detalle": "sin hallazgos",
+   "valor": 0
+  },
+  "Radon (complejidad)": {
+   "ok": true,
+   "detalle": "máximo B (CC=7)",
+   "valor": 7
+  },
+  "Secretos en el código": {
+   "ok": true,
+   "detalle": "0 posible(s) secreto(s)",
+   "valor": 0
+  }
+ }
+}

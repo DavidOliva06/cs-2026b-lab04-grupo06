@@ -1,0 +1,43 @@
+{
+ "modulo": "modulo.puertos",
+ "pruebas": [
+  "tests"
+ ],
+ "compuertas": {
+  "Dependencias aprobadas": {
+   "ok": true,
+   "detalle": "2 importaciones aprobadas",
+   "valor": null
+  },
+  "Pruebas": {
+   "ok": true,
+   "detalle": "167 pasan, 0 fallan",
+   "valor": 167
+  },
+  "Cobertura": {
+   "ok": true,
+   "detalle": "100 % (mínimo 85 %)",
+   "valor": 100.0
+  },
+  "Ruff (estilo y errores)": {
+   "ok": true,
+   "detalle": "0 hallazgo(s)",
+   "valor": 0
+  },
+  "Bandit (seguridad)": {
+   "ok": true,
+   "detalle": "sin hallazgos",
+   "valor": 0
+  },
+  "Radon (complejidad)": {
+   "ok": true,
+   "detalle": "máximo A (CC=2)",
+   "valor": 2
+  },
+  "Secretos en el código": {
+   "ok": true,
+   "detalle": "0 posible(s) secreto(s)",
+   "valor": 0
+  }
+ }
+}

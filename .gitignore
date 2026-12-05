@@ -19,3 +19,6 @@ agentes/mcp/trabajo/
 agentes/mcp/turno.txt
 # Lab 11: reportes de prueba que crea un host (Claude Code) con crear_reporte_prueba
 agentes/mcp/datos/reportes_prueba/
+
+# Lab 12: resultados intermedios de las compuertas (los finales se copian a docs/lab12/)
+calidad/resultados/.cov.json

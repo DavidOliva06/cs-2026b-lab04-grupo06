@@ -1,0 +1,27 @@
+# Compuertas de calidad para código asistido por IA (Lab 12). Bloquea el Pull Request si alguna falla.
+# Cada historia agrega aquí su módulo y sus pruebas (ver specs/<hu>/plan.md).
+name: compuertas-de-calidad
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar herramientas
+        run: python -m pip install pytest==8.3.3 pytest-cov==6.0.0 ruff==0.8.4 bandit==1.8.0 radon==6.0.1 jsonschema==4.23.0
+
+      - name: Pruebas del proyecto
+        run: python -m pytest -q
+
+      - name: Compuertas de priorización (RF-03)
+        run: python calidad/verificar.py modulo.priorizacion tests/test_issue_03.py

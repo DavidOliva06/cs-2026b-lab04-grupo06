@@ -1,0 +1,43 @@
+{
+ "modulo": "modulo.entrada",
+ "pruebas": [
+  "tests"
+ ],
+ "compuertas": {
+  "Dependencias aprobadas": {
+   "ok": true,
+   "detalle": "4 importaciones aprobadas",
+   "valor": null
+  },
+  "Pruebas": {
+   "ok": true,
+   "detalle": "167 pasan, 0 fallan",
+   "valor": 167
+  },
+  "Cobertura": {
+   "ok": false,
+   "detalle": "63 % (mínimo 85 %)",
+   "valor": 62.65060240963855
+  },
+  "Ruff (estilo y errores)": {
+   "ok": true,
+   "detalle": "0 hallazgo(s)",
+   "valor": 0
+  },
+  "Bandit (seguridad)": {
+   "ok": false,
+   "detalle": "B101 (LOW)",
+   "valor": 7
+  },
+  "Radon (complejidad)": {
+   "ok": true,
+   "detalle": "máximo A (CC=3)",
+   "valor": 3
+  },
+  "Secretos en el código": {
+   "ok": true,
+   "detalle": "0 posible(s) secreto(s)",
+   "valor": 0
+  }
+ }
+}
