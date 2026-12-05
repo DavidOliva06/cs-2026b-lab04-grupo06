@@ -35,8 +35,8 @@
 ## 2. Revisión humana
 
 - **Quién:** Oliva Valdivia David Alexander (laboratorio individual: la persona que dirigió a Claude Code revisa el PR).
-- **Cómo:** leyó el diff del PR en GitHub con [calidad/revision_pr.md](../../calidad/revision_pr.md) y la revisión
-  automática a la vista, y respondió las preguntas de la lista.
+- **Cómo:** leyó el diff del PR en GitHub, con la revisión automática a la vista, y respondió por escrito: explicó el
+  código y decidió sobre IA-2, IA-3 e IA-8.
 
 **¿Puede explicar el código? (requisito para fusionar).** Su explicación de `cola_de_atencion`, con sus palabras:
 
@@ -56,12 +56,12 @@ Coincide con el código: `sin_duplicados` → `separar_por_region` → `requiere
 | IA-3 (colapso sin foto detrás de un leve) | **Mandarlo a "Por revisar"** | T9: cambia el escenario de seguridad de la spec |
 | IA-8 (`ahora` anterior a la recepción da 0) | **Falso positivo** | Sin cambios |
 
-**Hallazgos propios:** ninguno adicional a los de la revisión automática. Su revisión se apoyó en la lista y en el
-diff; las decisiones de producto importantes (colapso pesa 8, la sección "Por revisar", la región en `modelo.py`, la
+**Hallazgos propios:** no reportó hallazgos adicionales a los de la revisión automática. Las decisiones de producto importantes (colapso pesa 8, la sección "Por revisar", la región en `modelo.py`, la
 lista "Fuera de Arequipa") ya las había tomado en E2, al revisar la spec que propuso Claude Code
 ([sesion-ia.md](sesion-ia.md)).
 
-**Lista de verificación (humana):** las 8 casillas marcadas después de T9 y T10, con la CI en verde.
+**Lista de verificación (humana):** la casilla "el equipo entiende y puede explicar cada línea", la única que la revisión
+automática no podía marcar, queda cubierta por su explicación.
 
 ## 3. Comparación
 
@@ -73,8 +73,7 @@ lista "Fuera de Arequipa") ya las había tomado en E2, al revisar la spec que pr
 | Lo que solo hizo la persona | — | Explicar el código (condición para fusionar) y decidir qué es un defecto y qué es una regla del negocio |
 
 **¿Coincidieron?** En los 2 hallazgos de comportamiento que se corrigieron, sí: la IA los señaló y la persona decidió
-corregirlos. No coincidieron en IA-8: para la persona, que `ahora` sea anterior a la recepción no ocurre en el uso real
-(lo pone el servidor), así que mostrar 0 minutos es aceptable.
+corregirlos. No coincidieron en IA-8: la persona lo calificó como falso positivo y no se cambia.
 
 **Lectura:** la IA fue buena encontrando casos borde y huecos de las herramientas, que exigen ejecutar o leer mucho. La
 persona fue indispensable para lo que es una decisión del negocio: IA-3 no era un error del código (la spec pedía
