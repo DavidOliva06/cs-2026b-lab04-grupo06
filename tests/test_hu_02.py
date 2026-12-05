@@ -196,3 +196,15 @@ def test_reporte_sin_clasificar_se_marca_para_revision_encima_de_la_cola():
     assert ids(resultado.cola) == ["R-42", "R-41"]
     texto = repr(resultado).lower()
     assert "segura" not in texto and "habitable" not in texto
+
+
+@pytest.mark.parametrize("campo, donde", [("recibido", "R-70"), ("creado", "R-70"), ("ahora", "ahora"),
+                                          ("inicio_evento", "inicio_evento")])
+def test_fecha_sin_zona_horaria_se_rechaza_con_mensaje_claro(campo, donde):
+    # Escenario agregado en la revisión del PR (IA-2).
+    sin_zona = {"recibido": hora("09:00"), "creado": hora("08:55"), "ahora": AHORA, "inicio_evento": SISMO}
+    sin_zona[campo] = sin_zona[campo].replace(tzinfo=None)
+    r70 = reporte("R-70", "Cercado", "grave", sin_zona["recibido"], CERCADO, creado=sin_zona["creado"])
+    with pytest.raises(ValueError, match="zona horaria") as error:
+        cola_de_atencion([r70], sin_zona["ahora"], sin_zona["inicio_evento"])
+    assert donde in str(error.value)

@@ -144,6 +144,21 @@ Característica: Cola de atención de reportes para el coordinador
     # R-62 atrasó el reloj a 2020: su espera se corta en la hora del sismo (03:30) y, por ser leve, no pasa a nadie.
     # R-64 adelantó el reloj: su espera nunca empieza después de recibido_en.
 
+  # Agregado el 2026-12-05 en la revisión del PR (hallazgo IA-2): mezclar fechas con y sin zona horaria tumbaba la cola
+  # con un TypeError. Las horas vienen del celular y del servidor; se exige zona horaria en todas.
+  Esquema del escenario: Una fecha sin zona horaria se rechaza con un mensaje claro
+    Dado el reporte R-70 grave en Cercado (-16.3989, -71.5350) recibido el 2026-12-05 09:00
+    Pero <campo> no tiene zona horaria
+    Cuando el coordinador pide la cola de atención a las 2026-12-05 10:00
+    Entonces se rechaza con ValueError, y el mensaje nombra la zona horaria y <dónde>
+
+    Ejemplos:
+      | campo                          | dónde        |
+      | la hora de recepción de R-70   | R-70         |
+      | la hora de creación de R-70    | R-70         |
+      | la hora actual (ahora)         | ahora        |
+      | la hora del sismo              | inicio_evento |
+
   Escenario: Un reporte que la IA no pudo clasificar se marca para revisión, encima de la cola
     Dado el reporte R-40 con foto y sin gravedad en Cercado (-16.3989, -71.5350) recibido el 2026-12-05 08:00
     Y el reporte R-41 leve en Cercado (-16.3989, -71.5350) recibido el 2026-12-05 09:00
