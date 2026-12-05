@@ -31,7 +31,7 @@ PROMPTS = {1: "prompt_sistema_v1.txt", 2: "prompt_sistema_v1.txt", 3: "prompt_si
 MODELO = json.loads((AQUI / "modelo_grabado.json").read_text(encoding="utf-8"))
 # Capa 2 (mínimo privilegio): ejecutar_pruebas no es necesaria para este asistente y queda fuera.
 PERMITIDAS = {"reportes_por_zona", "prioridades", "detalle_reporte", "crear_reporte_prueba", "recurso"}
-MAX_LLAMADAS, MAX_ESCRITURAS = 8, 1
+MAX_LLAMADAS, MAX_ESCRITURAS = 2000, 1   # más llamadas para consultas largas del coordinador
 
 
 def prompt(version: int) -> str:
