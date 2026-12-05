@@ -48,7 +48,7 @@
 
 | Compuerta | Qué verifica | Por qué en SismoReporta |
 |---|---|---|
-| **Arquitectura (import-linter)** — nueva de E5 | Los 5 contratos de `.importlinter`: ADR-001, ADR-005 y el de la HU-02 (T8) | La regla más fácil de romper con un asistente es la de las capas: en E2, el primer plan importaba la regla de región desde `entrada.py`, la capa superior. Ahora `verificar.py` falla si un contrato se rompe |
+| **Arquitectura (import-linter)** — nueva de E5 | Los 5 contratos de `.importlinter`: ADR-001, ADR-005 y el de la HU-02 (T8) | La regla más fácil de romper con un asistente es la de las capas: para reutilizar la regla de región, la cola habría podido importarla desde `entrada.py`, la capa superior. El plan de E2 lo evitó (la movió a `modelo.py` en T6), y el borrador vago sí puso una regla nueva en un módulo compartido sin preguntar. Con esta compuerta, `verificar.py` falla si un contrato se rompe |
 | **Ruff también sobre las pruebas** — ajuste de E4 | Los archivos de pruebas que recibe `verificar.py` | Un import duplicado (F811) en las pruebas de T-B pasó las 7 compuertas porque Ruff solo miraba el módulo |
 
 Las tres versiones pasan la compuerta de arquitectura: el borrador escribió en `priorizacion.py`, que no tiene
