@@ -11,9 +11,9 @@
    "valor": null
   },
   "Pruebas": {
-   "ok": false,
-   "detalle": "16 pasan, 6 fallan",
-   "valor": 16
+   "ok": true,
+   "detalle": "22 pasan, 0 fallan",
+   "valor": 22
   },
   "Cobertura": {
    "ok": true,
@@ -38,6 +38,11 @@
   "Secretos en el código": {
    "ok": true,
    "detalle": "0 posible(s) secreto(s)",
+   "valor": 0
+  },
+  "Arquitectura (import-linter)": {
+   "ok": true,
+   "detalle": "5 contratos cumplidos, 0 rotos",
    "valor": 0
   }
  }

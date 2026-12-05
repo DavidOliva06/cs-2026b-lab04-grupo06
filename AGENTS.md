@@ -28,8 +28,8 @@
 6. Un commit por tarea, con el mensaje `T<n>: <qué>` y la línea final `Asistencia-IA: <herramienta y modo>` (ADR-012).
 
 ## Compuertas de calidad (todas deben pasar)
-`python calidad/verificar.py <modulo>`: pruebas, cobertura ≥ 85 %, ruff, bandit, radon (máximo B), dependencias aprobadas
-y secretos.
+`python calidad/verificar.py <modulo> <pruebas>`: pruebas, cobertura ≥ 85 %, ruff (módulo y pruebas), bandit, radon (máximo B),
+dependencias aprobadas, secretos y contratos de arquitectura (import-linter).
 
 ## Prohibido
 - Agregar dependencias que no estén en `calidad/dependencias_aprobadas.txt`.

@@ -1,0 +1,48 @@
+{
+ "modulo": "borrador_ia.priorizacion_v0",
+ "pruebas": [
+  "borrador_ia/test_priorizacion_v0.py"
+ ],
+ "compuertas": {
+  "Dependencias aprobadas": {
+   "ok": true,
+   "detalle": "3 importaciones aprobadas",
+   "valor": null
+  },
+  "Pruebas": {
+   "ok": true,
+   "detalle": "5 pasan, 0 fallan",
+   "valor": 5
+  },
+  "Cobertura": {
+   "ok": false,
+   "detalle": "65 % (mínimo 85 %)",
+   "valor": 64.86486486486487
+  },
+  "Ruff (estilo y errores)": {
+   "ok": true,
+   "detalle": "0 hallazgo(s)",
+   "valor": 0
+  },
+  "Bandit (seguridad)": {
+   "ok": true,
+   "detalle": "sin hallazgos",
+   "valor": 0
+  },
+  "Radon (complejidad)": {
+   "ok": true,
+   "detalle": "máximo A (CC=3)",
+   "valor": 3
+  },
+  "Secretos en el código": {
+   "ok": true,
+   "detalle": "0 posible(s) secreto(s)",
+   "valor": 0
+  },
+  "Arquitectura (import-linter)": {
+   "ok": true,
+   "detalle": "5 contratos cumplidos, 0 rotos",
+   "valor": 0
+  }
+ }
+}

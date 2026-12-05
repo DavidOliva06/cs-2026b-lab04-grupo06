@@ -38,6 +38,11 @@
    "ok": true,
    "detalle": "0 posible(s) secreto(s)",
    "valor": 0
+  },
+  "Arquitectura (import-linter)": {
+   "ok": true,
+   "detalle": "5 contratos cumplidos, 0 rotos",
+   "valor": 0
   }
  }
 }

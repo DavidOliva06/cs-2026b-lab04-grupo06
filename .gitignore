@@ -23,3 +23,7 @@ agentes/mcp/datos/reportes_prueba/
 # Lab 12: resultados intermedios de las compuertas (los finales se copian a docs/lab12/)
 calidad/resultados/.cov.json
 .coverage
+
+# Lab 12: cada sesión de Claude Code en el repo arranca el servidor MCP con el espía; su traza va aquí y no se
+# versiona (antes reescribía la evidencia del Lab 11 en agentes/mcp/trazas/host/).
+agentes/mcp/trazas/host-ultima/

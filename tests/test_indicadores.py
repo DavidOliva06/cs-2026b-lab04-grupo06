@@ -2,7 +2,6 @@
 import pytest
 
 from modulo.ia.puerto import GRAVEDADES
-from modulo.indicadores import reportes_por_gravedad
 from modulo.priorizacion import ReporteClasificado as R
 from modulo.indicadores import reportes_por_gravedad, zonas_sin_foto
 

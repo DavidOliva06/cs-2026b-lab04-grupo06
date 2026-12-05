@@ -18,10 +18,16 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar herramientas
-        run: python -m pip install pytest==8.3.3 pytest-cov==6.0.0 ruff==0.8.4 bandit==1.8.0 radon==6.0.1 jsonschema==4.23.0
+        run: python -m pip install pytest==8.3.3 pytest-cov==6.0.0 ruff==0.8.4 bandit==1.8.0 radon==6.0.1 jsonschema==4.23.0 import-linter==2.1
 
       - name: Pruebas del proyecto
         run: python -m pytest -q
 
       - name: Compuertas de priorización (RF-03)
-        run: python calidad/verificar.py modulo.priorizacion tests/test_issue_03.py
+        run: python calidad/verificar.py modulo.priorizacion tests/test_issue_03.py tests/test_hu_02.py
+
+      - name: Compuertas de la HU-02 (cola de atención)
+        run: python calidad/verificar.py modulo.cola_atencion tests/test_hu_02.py
+
+      - name: Compuertas del experimento (indicadores)
+        run: python calidad/verificar.py modulo.indicadores tests/test_indicadores.py

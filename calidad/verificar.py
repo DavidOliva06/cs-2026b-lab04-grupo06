@@ -22,7 +22,7 @@ import subprocess
 import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
-RUTAS = [RAIZ / "src", RAIZ / "src" / "modulo"]
+RUTAS = [RAIZ / "src", RAIZ / "src" / "modulo", RAIZ]   # RAIZ: borrador_ia/ (E5)
 APROBADAS = {linea.strip() for linea in open(RAIZ / "calidad" / "dependencias_aprobadas.txt", encoding="utf-8")
              if linea.strip() and not linea.startswith("#")}
 UMBRAL_COBERTURA = 85
@@ -73,8 +73,11 @@ def g_pruebas(archivo: pathlib.Path, pruebas: list[str]):
             (cobertura >= UMBRAL_COBERTURA, f"{cobertura:.0f} % (mínimo {UMBRAL_COBERTURA} %)", cobertura))
 
 
-def g_ruff(archivo: pathlib.Path):
-    r = correr([*herramienta("ruff"), "check", "--output-format=json", str(archivo)])
+def g_ruff(archivo: pathlib.Path, pruebas: list[str]):
+    """Sobre el módulo y sobre los archivos de pruebas indicados (E4: un import duplicado en las pruebas de T-B
+    pasó las 7 compuertas porque Ruff solo miraba el módulo)."""
+    archivos = [str(archivo)] + [p for p in pruebas if p.endswith(".py") and (RAIZ / p).is_file()]
+    r = correr([*herramienta("ruff"), "check", "--output-format=json", *archivos])
     hallazgos = json.loads(r.stdout or "[]")
     codigos = ", ".join(sorted({h["code"] for h in hallazgos}))
     return not hallazgos, f"{len(hallazgos)} hallazgo(s)" + (f": {codigos}" if codigos else ""), len(hallazgos)
@@ -97,6 +100,18 @@ def g_radon(archivo: pathlib.Path):
     return RANGOS.index(peor) <= 1, f"máximo {peor} (CC={cc})", cc
 
 
+def g_arquitectura():
+    """Compuerta nueva (E5): los contratos de .importlinter (ADR-001, ADR-005 y HU-02) del Lab 08."""
+    comando = (["lint-imports"] if shutil.which("lint-imports")
+               else [sys.executable, "-c", "from importlinter.cli import lint_imports_command as l; l()"])
+    r = correr([*comando, "--no-cache"])
+    m = re.search(r"Contracts: (\d+) kept, (\d+) broken", r.stdout)
+    if not m:
+        return False, f"no se pudo ejecutar import-linter ({(r.stderr or r.stdout).strip()[-80:]})", None
+    rotos = int(m.group(2))
+    return rotos == 0, f"{m.group(1)} contratos cumplidos, {rotos} rotos", rotos
+
+
 def g_secretos(archivo: pathlib.Path):
     texto = archivo.read_text(encoding="utf-8")
     hallados = re.findall(r"(sk-[A-Za-z0-9]{16,}|AKIA[0-9A-Z]{16}|(?i:api[_-]?key|password|token)\s*=\s*['\"][^'\"]+)",
@@ -112,9 +127,9 @@ def compuertas(modulo: str, pruebas: list[str]) -> dict:
     archivo = pathlib.Path(espec.origin).resolve()
     resultado_pruebas, cobertura = g_pruebas(archivo, pruebas)
     return {"Dependencias aprobadas": g_dependencias(archivo), "Pruebas": resultado_pruebas,
-            "Cobertura": cobertura, "Ruff (estilo y errores)": g_ruff(archivo),
+            "Cobertura": cobertura, "Ruff (estilo y errores)": g_ruff(archivo, pruebas),
             "Bandit (seguridad)": g_bandit(archivo), "Radon (complejidad)": g_radon(archivo),
-            "Secretos en el código": g_secretos(archivo)}
+            "Secretos en el código": g_secretos(archivo), "Arquitectura (import-linter)": g_arquitectura()}
 
 
 def verificar(modulo: str, pruebas: list[str]) -> bool:
