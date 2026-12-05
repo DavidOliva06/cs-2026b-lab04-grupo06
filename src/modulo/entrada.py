@@ -13,7 +13,17 @@ from externos import RespuestaHttp, red_movil
 from .adaptadores import DSN_SERVIDOR, URL_INGESTA
 from .fabrica import FabricaEstrategias, fabrica_por_defecto
 from .eventos import Observador
-from .modelo import ENVIADO, PENDIENTE_DE_ENVIO, Ciudadano, Reporte
+from .modelo import (  # la regla de región vive en modelo.py desde la HU-02 (T6); aquí se reexporta
+    ENVIADO,
+    LATITUD_MAX_AREQUIPA,
+    LATITUD_MIN_AREQUIPA,
+    LONGITUD_MAX_AREQUIPA,
+    LONGITUD_MIN_AREQUIPA,
+    PENDIENTE_DE_ENVIO,
+    Ciudadano,
+    Reporte,
+    ubicacion_en_arequipa,
+)
 from .observadores import ContadorPendientes, VistaConsola
 from .puertos import AlmacenServidorReportes
 from .servicio import ConsentimientoNoAceptado, ServicioReportes
@@ -29,21 +39,14 @@ __all__ = [
     "ServicioReportes",
     "ServicioIngesta",
     "ControladorReportes",
+    "ubicacion_en_arequipa",
+    "LATITUD_MIN_AREQUIPA",
+    "LATITUD_MAX_AREQUIPA",
+    "LONGITUD_MIN_AREQUIPA",
+    "LONGITUD_MAX_AREQUIPA",
 ]
 
 ALMACEN_SERVIDOR_POR_DEFECTO = "postgres"
-
-# Región Arequipa aproximada como rectángulo (ISSUE-01).
-LATITUD_MIN_AREQUIPA, LATITUD_MAX_AREQUIPA = -17.30, -14.60
-LONGITUD_MIN_AREQUIPA, LONGITUD_MAX_AREQUIPA = -75.10, -70.80
-
-
-def ubicacion_en_arequipa(ubicacion: tuple[float, float]) -> bool:
-    latitud, longitud = ubicacion
-    return (
-        LATITUD_MIN_AREQUIPA <= latitud <= LATITUD_MAX_AREQUIPA
-        and LONGITUD_MIN_AREQUIPA <= longitud <= LONGITUD_MAX_AREQUIPA
-    )
 
 
 # --- Lado del servidor ------------------------------------------------------

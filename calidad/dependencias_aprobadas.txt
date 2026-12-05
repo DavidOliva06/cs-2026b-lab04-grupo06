@@ -1,0 +1,24 @@
+# Dependencias aprobadas por el equipo (Lab 12). Una por línea: nombre de nivel superior del import.
+# Toda dependencia nueva se aprueba en un PR que actualiza esta lista (ADR-012) y se verifica en PyPI.
+# --- Biblioteca estándar usada en src/modulo
+__future__
+abc
+base64
+collections
+dataclasses
+datetime
+enum
+json
+logging
+math
+pathlib
+re
+time
+typing
+uuid
+# --- Del proyecto
+modulo
+externos
+# --- Paquetes externos (requirements de los Labs 07–11)
+jsonschema
+pytest

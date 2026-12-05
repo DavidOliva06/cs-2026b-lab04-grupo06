@@ -1,0 +1,11 @@
+# Configuración de ruff para las compuertas de calidad (Lab 12). Las pruebas siguen en pytest.ini.
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "S", "C90"]
+ignore = ["S101"]          # assert es válido en pruebas
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10

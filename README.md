@@ -102,6 +102,7 @@ flowchart TB
 - [ADR-004: Puerto ConsultaZonasAsignadas](docs/architecture/adr/004-puerto-priorizacion-brigadas.md)
 - [ADR-010: Arquitectura del sistema agéntico](docs/architecture/adr/010-sistema-agentico.md) (Lab 10)
 - [ADR-011: Exposición de SismoReporta mediante un servidor MCP](docs/architecture/adr/011-servidor-mcp.md) (Lab 11)
+- [ADR-012: Política de uso de IA en el desarrollo](docs/architecture/adr/012-uso-de-ia.md) (Lab 12)
 ## Diseño UML (Lab 05)
 
 Diseño detallado de la historia [HU-01: Enviar un reporte sin señal y sincronizarlo](docs/design/historia.md).
@@ -477,6 +478,60 @@ python agentes/mcp/cliente/auditar.py                            # auditoría: s
 - **Pull Request:** uno solo (`lab11-mcp` → `main`). El laboratorio es individual.
 - **CI:** el workflow [agentes.yml](.github/workflows/agentes.yml) ejecuta las pruebas del servidor y reproduce las 2 trayectorias del agente vía MCP.
 - **Etiqueta:** `v1.1-mcp`.
+
+## Desarrollo asistido por IA (Lab 12)
+
+**Asistente:** **Claude Code** (Claude Opus 5.5, modo agente) escribió la spec, las pruebas y el código de la HU-02. La
+revisión automática del PR la hizo Claude en otra sesión. La política del equipo está en [ADR-012](docs/architecture/adr/012-uso-de-ia.md).
+
+**Historia HU-02:** *como coordinador de Defensa Civil quiero ver la cola de reportes ordenada por gravedad y
+antigüedad*. Casos borde obligatorios: reportes duplicados y coordenadas fuera de Arequipa. El código está en
+[src/modulo/cola_atencion.py](src/modulo/cola_atencion.py) y las pruebas en [tests/test_hu_02.py](tests/test_hu_02.py).
+
+### El flujo seguido
+
+1. **Contexto para la IA:** [AGENTS.md](AGENTS.md) (que importa `CLAUDE.md`) con la arquitectura, las reglas que se
+   reutilizan y lo prohibido, y los comandos del equipo `/nueva-historia` y `/implementar-tarea`.
+2. **Especificación:** `/nueva-historia` generó [spec.md, plan.md y tasks.md](specs/hu-02/). La persona revisó la
+   spec y tomó las 8 decisiones de negocio que el agente dejó abiertas. Resultado: 12 escenarios Gherkin y 10 tareas.
+3. **TDD:** `/implementar-tarea hu-02 T<n>`, un commit por tarea; T1 en rojo antes del código
+   ([registro de la sesión](docs/lab12/sesion-ia.md)).
+4. **Compuertas:** [calidad/verificar.py](calidad/verificar.py), con 8 compuertas, en la CI ([calidad.yml](.github/workflows/calidad.yml)).
+5. **Revisión del PR:** revisión automática y humana ([revision-pr.md](docs/lab12/revision-pr.md)). Dos hallazgos se
+   corrigieron con TDD (T9 y T10).
+
+```bash
+pip install pytest pytest-cov ruff bandit radon import-linter
+python -m pytest -q
+python calidad/verificar.py modulo.cola_atencion tests/test_hu_02.py               # versión final: 8/8
+python calidad/verificar.py borrador_ia.priorizacion_v0 borrador_ia/test_spec_v0.py   # borrador vago: 6/8
+```
+
+### Compuertas de la historia
+
+![Compuertas del borrador vago y de la versión final](docs/lab12/figuras/compuertas-hu02.png)
+
+- **El borrador vago,** hecho sin AGENTS.md ni spec, pasa sus propias pruebas y 7 de 8 compuertas, pero cumple solo
+  **5 de los 12 escenarios** de la spec. Además inventó una segunda escala de gravedad, que ninguna compuerta detecta
+  ([compuertas.md](docs/lab12/compuertas.md)).
+- **La versión final** pasa 8/8, con 23 pruebas y 100 % de cobertura.
+- **Compuerta nueva:** los contratos de import-linter. Además, Ruff ahora revisa también las pruebas.
+
+### Experimento de productividad
+
+| Tarea | Modo | Minutos | Compuertas al primer intento | Defectos en la revisión |
+|---|---|---|---|---|
+| T-A `reportes_por_gravedad` | Con Claude Code | 2 | 7/7 | 0 |
+| T-B `zonas_sin_foto` | Sin IA | 16 | 6/7 | 1 |
+
+Con una tarea pequeña y bien especificada, la IA fue unas 8 veces más rápida sin perder calidad. Esto coincide con la
+percepción mayoritaria de DORA 2025 y contradice a METR 2025, pero con una sola muestra, tareas distintas y efecto de
+aprendizaje ([experimento.md](docs/lab12/experimento.md)).
+
+**Errores de la IA registrados:** 5 ([bitácora](docs/lab12/bitacora-ia.md)). Los detectaron el propio agente, las
+pruebas, la revisión automática y la revisión humana; las compuertas solas no detectaron ninguno de comportamiento.
+
+**Entrega:** un solo Pull Request (`lab12-ia` → `main`) con la CI en verde y la etiqueta `v1.2-ia`.
 
 ## Reflexión sobre el uso de la IA (5–8 líneas)
 La IA seleccionada en este caso Claude Opus 5.5 y Claude Sonnet 5.5, se encargaron de la creacion de los diagramas, el analisis de los drivers iniciales, y la construccion de la matriz de decision, ademas ayudaron a automatizar procesos como la conversion de texto a markdown.

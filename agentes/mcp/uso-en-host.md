@@ -21,6 +21,8 @@
 }
 ```
 
+> **Nota (Lab 12):** desde el 05/12/2026 `.mcp.json` escribe la traza en `agentes/mcp/trazas/host-ultima/`, que no se versiona: cada sesión de Claude Code en el repositorio reescribía esta evidencia. La configuración de arriba es la que se usó en E5.
+
 **Al abrir el proyecto:**
 - Claude Code pidió confiar en el servidor `sismoreporta` de `.mcp.json`.
 - `/mcp` lo mostró conectado, con 4 herramientas.

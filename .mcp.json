@@ -5,9 +5,11 @@
       "command": "python",
       "args": [
         "agentes/mcp/cliente/espia.py",
-        "--traza", "agentes/mcp/trazas/host/mcp_trafico.jsonl",
+        "--traza",
+        "agentes/mcp/trazas/host-ultima/mcp_trafico.jsonl",
         "--",
-        "python", "agentes/mcp/servidor_mcp/sismoreporta_mcp.py"
+        "python",
+        "agentes/mcp/servidor_mcp/sismoreporta_mcp.py"
       ]
     }
   }
