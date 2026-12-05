@@ -4,6 +4,7 @@ Regla pura (ADR-001, AGENTS.md): no conoce HTTP, base de datos ni la IA, y la ho
 - Peso: el de RF-03 (`priorizacion.peso`); la cola no tiene otra tabla de pesos.
 - Orden jerárquico: más peso primero; a igual peso, el que más espera; después el id.
 - Un reporte sin gravedad va a la sección "por revisar", encima de la cola: no se descarta ni se da por leve.
+- Un reporte fuera de la región Arequipa (ISSUE-01) no entra a la cola: se muestra aparte, como información.
 """
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime
 
+from .modelo import ubicacion_en_arequipa
 from .priorizacion import ReporteClasificado, peso
 
 SIN_CLASIFICAR = "sin clasificar"
@@ -57,6 +59,15 @@ def sin_duplicados(reportes: Iterable[ReporteEnCola]) -> list[ReporteEnCola]:
     return list(elegidos.values())
 
 
+def separar_por_region(reportes: Iterable[ReporteEnCola]) -> tuple[list[ReporteEnCola], list[ReporteEnCola]]:
+    """(dentro, fuera) según ubicacion_en_arequipa (ISSUE-01)."""
+    dentro: list[ReporteEnCola] = []
+    fuera: list[ReporteEnCola] = []
+    for reporte in reportes:
+        (dentro if ubicacion_en_arequipa(reporte.ubicacion) else fuera).append(reporte)
+    return dentro, fuera
+
+
 def requiere_revision(reporte: ReporteEnCola) -> bool:
     """True si la IA no lo clasificó (gravedad None)."""
     return reporte.clasificado.gravedad is None
@@ -98,19 +109,22 @@ def _entradas(reportes: list[ReporteEnCola], ahora: datetime, inicio_evento: dat
 def cola_de_atencion(
     reportes: Iterable[ReporteEnCola], ahora: datetime, inicio_evento: datetime
 ) -> ColaAtencion:
-    """Cola del coordinador: sin_duplicados -> "por revisar" (sin gravedad) y la cola jerárquica.
+    """Cola del coordinador: sin_duplicados -> separar_por_region -> "por revisar" y la cola jerárquica.
 
     `inicio_evento` es la hora del sismo: acota la espera de cada reporte (inicio_espera).
+    Un reporte fuera de Arequipa va a `fuera_de_region` aunque no tenga gravedad.
     """
-    pendientes = sin_duplicados(reportes)
-    por_revisar = sorted(
-        (r for r in pendientes if requiere_revision(r)), key=lambda r: (inicio_espera(r, inicio_evento), r.id)
-    )
+    dentro, fuera = separar_por_region(sin_duplicados(reportes))
+
+    def por_antiguedad(grupo: Iterable[ReporteEnCola]) -> list[ReporteEnCola]:
+        return sorted(grupo, key=lambda r: (inicio_espera(r, inicio_evento), r.id))
+
+    por_revisar = por_antiguedad(r for r in dentro if requiere_revision(r))
     en_cola = sorted(
-        (r for r in pendientes if not requiere_revision(r)), key=lambda r: clave_de_orden(r, inicio_evento)
+        (r for r in dentro if not requiere_revision(r)), key=lambda r: clave_de_orden(r, inicio_evento)
     )
     return ColaAtencion(
         por_revisar=_entradas(por_revisar, ahora, inicio_evento),
         cola=_entradas(en_cola, ahora, inicio_evento),
-        fuera_de_region=(),
+        fuera_de_region=_entradas(por_antiguedad(fuera), ahora, inicio_evento),
     )

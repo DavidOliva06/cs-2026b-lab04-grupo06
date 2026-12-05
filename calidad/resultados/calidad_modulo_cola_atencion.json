@@ -10,9 +10,9 @@
    "valor": null
   },
   "Pruebas": {
-   "ok": false,
-   "detalle": "15 pasan, 4 fallan",
-   "valor": 15
+   "ok": true,
+   "detalle": "19 pasan, 0 fallan",
+   "valor": 19
   },
   "Cobertura": {
    "ok": true,
