@@ -43,6 +43,20 @@ class ColaAtencion:
     fuera_de_region: tuple[EntradaCola, ...]   # informativos; del más antiguo al más reciente
 
 
+def sin_duplicados(reportes: Iterable[ReporteEnCola]) -> list[ReporteEnCola]:
+    """Una entrada por id: se queda la de recibido_en más antiguo (empate: la primera de la lista).
+
+    Es la regla de guardar_si_no_existe (ISSUE-02): el primero que llega al servidor se queda y el
+    reenvío no cuenta, así que tampoco le cambia la antigüedad.
+    """
+    elegidos: dict[str, ReporteEnCola] = {}
+    for reporte in reportes:
+        actual = elegidos.get(reporte.id)
+        if actual is None or reporte.recibido_en < actual.recibido_en:
+            elegidos[reporte.id] = reporte
+    return list(elegidos.values())
+
+
 def requiere_revision(reporte: ReporteEnCola) -> bool:
     """True si la IA no lo clasificó (gravedad None)."""
     return reporte.clasificado.gravedad is None
@@ -84,11 +98,11 @@ def _entradas(reportes: list[ReporteEnCola], ahora: datetime, inicio_evento: dat
 def cola_de_atencion(
     reportes: Iterable[ReporteEnCola], ahora: datetime, inicio_evento: datetime
 ) -> ColaAtencion:
-    """Cola del coordinador: "por revisar" (sin gravedad) y la cola jerárquica.
+    """Cola del coordinador: sin_duplicados -> "por revisar" (sin gravedad) y la cola jerárquica.
 
     `inicio_evento` es la hora del sismo: acota la espera de cada reporte (inicio_espera).
     """
-    pendientes = list(reportes)
+    pendientes = sin_duplicados(reportes)
     por_revisar = sorted(
         (r for r in pendientes if requiere_revision(r)), key=lambda r: (inicio_espera(r, inicio_evento), r.id)
     )
