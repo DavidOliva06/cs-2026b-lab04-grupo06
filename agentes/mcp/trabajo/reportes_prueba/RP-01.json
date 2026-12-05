@@ -1,0 +1,12 @@
+{
+ "id": "RP-01",
+ "zona": "Cercado",
+ "dispositivo": "prueba-01",
+ "gravedad": "moderado",
+ "tiene_foto": false,
+ "latitud": -16.399,
+ "longitud": -71.537,
+ "fecha": "",
+ "descripcion": "Simulacro: brigada en sitio confirma vivienda con daño de gravedad moderada. Requiere evaluación técnica en sitio.",
+ "prueba": true
+}

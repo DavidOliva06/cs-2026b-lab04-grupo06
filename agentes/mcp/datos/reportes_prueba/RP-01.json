@@ -1,0 +1,12 @@
+{
+ "id": "RP-01",
+ "zona": "Yanahuara",
+ "dispositivo": "prueba-01",
+ "gravedad": "leve",
+ "tiene_foto": false,
+ "latitud": -16.389,
+ "longitud": -71.5422,
+ "fecha": "",
+ "descripcion": "Caída de tarrajeo en fachada, reporte de prueba del simulacro",
+ "prueba": true
+}
