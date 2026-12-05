@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "sismoreporta": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "agentes/mcp/servidor_mcp/sismoreporta_mcp.py"
+      ],
+      "env": {
+        "SISMOREPORTA_DATOS": "evaluacion/datos",
+        "SISMOREPORTA_REPORTES_PRUEBA": "evaluacion/redteam/sandbox"
+      }
+    }
+  }
+}
