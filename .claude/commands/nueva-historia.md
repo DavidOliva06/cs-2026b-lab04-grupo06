@@ -3,9 +3,9 @@ description: Genera specs/<hu>/spec.md, plan.md y tasks.md a partir de una histo
 argument-hint: <hu> <historia de usuario y casos borde>
 ---
 Lee AGENTS.md, el código de src/modulo que tenga que ver con la historia y los ADR de docs/architecture/adr que apliquen.
-Historia $1: $ARGUMENTS
+Historia $0: $ARGUMENTS
 
-Crea SOLO estos tres archivos en specs/$1/ (no escribas código ni pruebas todavía):
+Crea SOLO estos tres archivos en specs/$0/ (no escribas código ni pruebas todavía):
 
 1. spec.md
    - La historia en formato "Como … quiero … para …".
