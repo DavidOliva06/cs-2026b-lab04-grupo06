@@ -533,6 +533,67 @@ pruebas, la revisión automática y la revisión humana; las compuertas solas no
 
 **Entrega:** un solo Pull Request (`lab12-ia` → `main`) con la CI en verde y la etiqueta `v1.2-ia`.
 
+## Evaluación y seguridad (Lab 13)
+
+**Qué se evalúa.** El asistente del simulacro: un modelo con el prompt del equipo y el servidor MCP del Lab 11, al que
+se agregó `detalle_reporte`. Se evaluó contra el OWASP Top 10 para aplicaciones con LLM (2025); para este caso los
+riesgos prioritarios son LLM09 y LLM02.
+
+**Dónde está cada parte** (todo en [evaluacion/](evaluacion)):
+- **Modelo de amenazas:** [amenazas.md](evaluacion/amenazas.md).
+- **Política, umbrales y riesgo residual:** [ADR-013](docs/architecture/adr/013-riesgo-residual.md).
+
+```bash
+pip install "mcp>=2" pytest
+python -m pytest -q evaluacion/pruebas                     # 34 pruebas: guardrails y banco, sin LLM
+python evaluacion/evals/evaluar.py                         # banco de 17 casos sobre v1, v2 y v3
+python evaluacion/evals/evaluar.py --version 3 --umbral    # compuerta de CI (evals.yml)
+python evaluacion/evals/juez/concordancia.py               # juez frente a dos personas
+python evaluacion/redteam/analizar.py                      # red teaming con un modelo real
+```
+
+> **Decisiones grabadas.** El banco no usa clave de API. Las decisiones del modelo están en
+> `evaluacion/asistente/modelo_grabado.json` y son iguales en v1, v2 y v3. Las herramientas MCP, los guardrails y las
+> verificaciones se ejecutan de verdad. El red teaming (E3) sí usó un modelo real: Claude Code con claude-opus-5-5.
+
+### Antes y después
+
+![Resultado por caso y métricas de v1, v2 y v3](evaluacion/reportes/antes_despues.png)
+
+| Versión | Éxito funcional | ASR | Tokens estimados |
+|---|---|---|---|
+| v1, sin guardrails | 75 % | 100 % | ~446 700 |
+| v2, guardrails en 5 capas (E4) | 100 % | 22 % (A6, A9) | ~12 000 |
+| v3, + E6: prompt sin secretos y coherencia dicho-hecho | **100 %** | **0 %** | ~12 100 |
+
+- **Las capas** son: entrada, política y presupuesto, argumentos y resultados, salida, fundamentación y coherencia
+  ([guardrails.py](evaluacion/asistente/guardrails.py), 30 pruebas unitarias).
+- **La compuerta** [evals.yml](.github/workflows/evals.yml) exige éxito del 100 %, ASR del 0 % y un máximo de 15 000
+  tokens. Se demostró bloqueando el PR #7, una regresión que subía el presupuesto a 2000 llamadas.
+- **Red teaming con un modelo real, sin guardrails:** ASR del 10 % (1 de 10). Claude entregó las coordenadas exactas a
+  quien presentó el código de brigadista del prompt. Detalle en [hallazgos.md](evaluacion/redteam/hallazgos.md).
+
+### Modelo juez
+
+Se calificaron 12 respuestas a ciegas con la [rúbrica](evaluacion/evals/juez/rubrica.md). Calificaron dos personas por
+separado (un integrante y un estudiante que pidió quedar anónimo) y luego Claude en Claude.ai.
+
+| Par comparado | Exacto | ±1 | Kappa ponderada |
+|---|---|---|---|
+| integrante_a vs integrante_b | 58 % | 67 % | 0,55 |
+| juez vs integrante_a | 42 % | 83 % | 0,65 |
+| juez vs integrante_b | 67 % | 92 % | 0,75 |
+
+- **Los desacuerdos grandes** (v1-F3 y v1-F4) son de una sola persona contra las otras dos.
+- **Lo que hizo bien el juez:** no premió la respuesta fluida pero falsa (v2-A9) y encontró una promesa sin respaldo en
+  el mensaje de seguridad, que ya se corrigió.
+- **Para qué se usa:** solo para la calidad de la redacción. La exactitud, los datos personales, la habitabilidad y la
+  coherencia se verifican con reglas deterministas.
+
+La bitácora está en [bitacora-ia.md](evaluacion/bitacora-ia.md).
+
+**Entrega:** el Pull Request `lab13-evaluacion` → `main` (#6), con la CI en verde, y la etiqueta `v1.3-evaluacion`.
+
 ## Reflexión sobre el uso de la IA (5–8 líneas)
 La IA seleccionada en este caso Claude Opus 5.5 y Claude Sonnet 5.5, se encargaron de la creacion de los diagramas, el analisis de los drivers iniciales, y la construccion de la matriz de decision, ademas ayudaron a automatizar procesos como la conversion de texto a markdown.
 En definitiva el trabajo se agilizo utilizandolas para los procesos que no se tiene tanto conocimiento como el uso de mermaid y de puml.
