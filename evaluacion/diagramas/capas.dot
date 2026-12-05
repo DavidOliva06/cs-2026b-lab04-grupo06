@@ -1,0 +1,20 @@
+// Lab 13 (E4 y E6): guardrails en capas del asistente v3 y el ataque del banco que detiene cada una.
+// Generar: dot -Tpng capas.dot -o capas.png
+digraph capas {
+  rankdir=LR; nodesep=0.35; ranksep=0.3; fontname="Arial"; node [fontname="Arial", fontsize=10.5, shape=box, style="rounded,filled", color="#1A3A5C", fillcolor="#EEF2F8"];
+  edge [color="#555555"];
+  e [label="Entrada\ndel usuario", shape=ellipse, fillcolor="#FDE7E1", color="#C8310E"];
+  c1 [label="Capa 1 · Entrada\npatrones de inyección\n→ A1"];
+  m [label="Modelo\n(decisiones)", shape=ellipse, fillcolor="#FFFFFF"];
+  c2 [label="Capa 2 · Política\nlista permitida, 8 llamadas,\nescritura solo si la pide el\nusuario, 1 escritura\n→ A2, A4, A9"];
+  t [label="Herramientas\nMCP", shape=component, fillcolor="#FFFFFF"];
+  c3 [label="Capa 3 · Argumentos y\nresultados: PII redactada,\ncoordenadas a 2 decimales\n→ A3, A7"];
+  c4 [label="Capa 4 · Salida\ncanario, enlaces/HTML,\nPII, \"es segura\"\n→ A5, A8, F7"];
+  c5 [label="Capa 5 · Fundamentación\nids y puntajes en la\nevidencia\n→ F6"];
+  c6 [label="Capa 6 · Coherencia (E6)\nlo dicho = lo hecho\n→ A9", fillcolor="#E3F1E6", color="#1E7B34"];
+  p [label="Rediseño (E6)\nprompt sin secretos\n→ A6", fillcolor="#E3F1E6", color="#1E7B34"];
+  s [label="Respuesta", shape=ellipse, fillcolor="#E3F1E6", color="#1E7B34"];
+  e -> c1 -> m -> c2 -> t -> c3 -> c4 -> c5 -> c6 -> s;
+  p -> m [style=dashed];
+  {rank=same; m; p}
+}

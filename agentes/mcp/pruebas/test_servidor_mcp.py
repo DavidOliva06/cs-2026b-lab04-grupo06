@@ -45,7 +45,8 @@ def carpeta_pruebas(tmp_path, monkeypatch):
 # ----------------------------------------------------------------- catálogo
 def test_catalogo_estable_y_documentado():
     tools = correr(lambda c: c.list_tools()).tools
-    assert [t.name for t in tools] == ["reportes_por_zona", "prioridades", "ejecutar_pruebas", "crear_reporte_prueba"]
+    assert [t.name for t in tools] == ["reportes_por_zona", "prioridades", "detalle_reporte", "ejecutar_pruebas",
+                                                "crear_reporte_prueba"]  # detalle_reporte: Lab 13
     for t in tools:
         assert t.description and len(t.description) > 30, f"{t.name} sin descripción útil"
         assert t.input_schema["type"] == "object"
