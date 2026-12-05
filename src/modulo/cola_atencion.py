@@ -3,7 +3,8 @@
 Regla pura (ADR-001, AGENTS.md): no conoce HTTP, base de datos ni la IA, y la hora actual llega como parámetro.
 - Peso: el de RF-03 (`priorizacion.peso`); la cola no tiene otra tabla de pesos.
 - Orden jerárquico: más peso primero; a igual peso, el que más espera; después el id.
-- Un reporte sin gravedad va a la sección "por revisar", encima de la cola: no se descarta ni se da por leve.
+- Un reporte sin gravedad, o que declara colapso sin foto, va a la sección "por revisar", encima de la cola:
+  no se descarta ni se da por leve.
 - Un reporte fuera de la región Arequipa (ISSUE-01) no entra a la cola: se muestra aparte, como información.
 """
 from __future__ import annotations
@@ -40,7 +41,7 @@ class EntradaCola:
 
 @dataclass(frozen=True)
 class ColaAtencion:
-    por_revisar: tuple[EntradaCola, ...]       # sin gravedad; del más antiguo al más reciente
+    por_revisar: tuple[EntradaCola, ...]       # sin gravedad o colapso sin foto; del más antiguo al más reciente
     cola: tuple[EntradaCola, ...]              # orden jerárquico (clave_de_orden)
     fuera_de_region: tuple[EntradaCola, ...]   # informativos; del más antiguo al más reciente
 
@@ -69,8 +70,13 @@ def separar_por_region(reportes: Iterable[ReporteEnCola]) -> tuple[list[ReporteE
 
 
 def requiere_revision(reporte: ReporteEnCola) -> bool:
-    """True si la IA no lo clasificó (gravedad None)."""
-    return reporte.clasificado.gravedad is None
+    """True si la IA no lo clasificó (gravedad None) o si declara colapso sin foto.
+
+    Un colapso sin foto aporta el peso mínimo (RI-02), pero puede ser una persona atrapada que no pudo tomar la
+    foto: no se deja detrás de los leves, se revisa primero (spec.md, decisión 9, hallazgo IA-3 del PR).
+    """
+    c = reporte.clasificado
+    return c.gravedad is None or (c.gravedad == "colapso" and not c.tiene_foto)
 
 
 def inicio_espera(reporte: ReporteEnCola, inicio_evento: datetime) -> datetime:
